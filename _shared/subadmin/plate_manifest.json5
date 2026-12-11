@@ -1,0 +1,105 @@
+{
+  // Operation Viscount v4 — Project POLARIS Curated Historical Map Plates
+  version: "1.0",
+  region: "POLARIS",
+  plates: [
+    {
+      plate_id: "kievan_rus_1015",
+      year: 1000,
+      era: "1000-1100",
+      acquisition_tier: "raster_traced",
+      hgis_and_svg_checked_unavailable: true,
+      tier_justification: "Checked Imperiia, OHM, and Wikimedia Commons SVGs; no vector principalities dataset covers 1015-1113 Kievan Rus', so Harbinger 5-pass GPU trace was used on kievan_rus_1015.png.",
+      title: "Kievan Rus' in the 11th Century (1015-1113 Principalities & Yaroslav's Partition)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Kievan-rus-1015-1113-(en).png",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/kievan_rus_1015.png"
+    },
+    {
+      plate_id: "volga_bulgaria_1000",
+      year: 1000,
+      era: "900-1200",
+      acquisition_tier: "raster_traced",
+      hgis_and_svg_checked_unavailable: true,
+      tier_justification: "Checked Imperiia, OHM, and Wikimedia Commons SVGs; no historical GIS or SVG polygon exists for c. 1000 AD Volga Bulgaria, so Harbinger 5-pass GPU trace was used.",
+      title: "Volga Bulgaria c. 1000 AD (Idel Buye Bolgary, 1000 el)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Volga_Bulgaria_map.png",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/volga_bulgaria_1000.png"
+    },
+    {
+      plate_id: "russia_1708",
+      year: 1700,
+      era: "1700-1710",
+      acquisition_tier: "svg_vector",
+      title: "Subdivisions of the Tsardom of Russia in 1708 (Urals, Kazan, Siberia, European Governorates)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Subdivisions_of_Russia_in_1708_(en).svg",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/russia_1708.png"
+    },
+    {
+      plate_id: "russian_empire_1820_wdl",
+      year: 1820,
+      era: "1815-1840",
+      acquisition_tier: "hgis_vector",
+      tier_justification: "Covered directly by Tier-1 Imperiia/Harvard Historical GIS vector shapefiles (empire_gubernii_1820s.geojson); retained as curated visual reference plate.",
+      title: "General Map of the Russian Empire, Kingdom of Poland, and Grand Duchy of Finland (1820-1827, WDL2589)",
+      source_url: "https://commons.wikimedia.org/wiki/File:General_Map_of_the_Russian_Empire_and_the_Neighboring_Polish_Empire_and_Grand_Duchy_of_Finland-_With_the_Distance_in_Versts_on_Postal_Roads_Between_Provincial_Cities;_and_in_Boundary_Provinces_from_WDL2589.png",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/russian_empire_1820_wdl.png"
+    },
+    {
+      plate_id: "russian_empire_1914",
+      year: 1910,
+      era: "1890-1917",
+      acquisition_tier: "hgis_vector",
+      tier_justification: "Covered directly by Tier-1 1897 Russian Census & Harvard Imperiia HGIS vectors (empire_boundaries_1897_census.geojson, empire_provinces_oblasti.geojson); retained as reference.",
+      title: "Hypsometric Map of the Russian Empire (Yu. M. Shokalsky, 1914)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Russian_Empire_Map.jpg",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/russian_empire_1914.jpg"
+    },
+    {
+      plate_id: "ukraine_1929_1930",
+      year: 1930,
+      era: "1925-1930",
+      acquisition_tier: "svg_vector",
+      title: "Ukrainian Socialist Soviet Republic Okruhas and Moldavian ASSR (1929-1930)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Ukrainian_Socialist_Soviet_Republic_1929%E2%80%941930.svg",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/ukraine_1929_1930.png"
+    },
+    {
+      plate_id: "belarus_1926",
+      year: 1930,
+      era: "1924-1930",
+      acquisition_tier: "svg_vector",
+      title: "Okrugs (Districts) of the Byelorussian SSR in 1926",
+      source_url: "https://commons.wikimedia.org/wiki/File:Districts_of_the_Byelarusian_SSR_in_1926_(ru).svg",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/belarus_1926.png"
+    },
+    {
+      plate_id: "europe_ussr_1930",
+      year: 1930,
+      era: "1929-1935",
+      acquisition_tier: "raster_traced",
+      hgis_and_svg_checked_unavailable: true,
+      tier_justification: "Checked Imperiia, OHM, and Wikimedia SVGs; no vector HGIS or SVG covers 1930 RSFSR okrug/oblast/krai boundaries, so 5-pass GPU Harbinger trace was used on europe_ussr_1930.jpg.",
+      title: "European Part of the USSR Administrative Divisions (1930)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Europe_USSR_1930.jpg",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/europe_ussr_1930.jpg"
+    },
+    {
+      plate_id: "belarus_1940",
+      year: 1940,
+      era: "1939-1944",
+      acquisition_tier: "svg_vector",
+      title: "Administrative Division of the Byelorussian SSR in 1940 (10 Oblasts)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Administrative_division_of_Byelorussian_SSR_in_1940.svg",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/belarus_1940.png"
+    },
+    {
+      plate_id: "belarus_1945_1953",
+      year: 1950,
+      era: "1945-1953",
+      acquisition_tier: "svg_vector",
+      title: "Administrative Division of the Byelorussian SSR in 1945-1953 (12 Oblasts)",
+      source_url: "https://commons.wikimedia.org/wiki/File:Administrative_division_of_Byelorussian_SSR_in_1945.svg",
+      image_path: "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/raw_sources/plates/belarus_1945_1953.png"
+    }
+  ]
+}

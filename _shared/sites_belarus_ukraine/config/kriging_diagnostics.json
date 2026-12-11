@@ -1,0 +1,122 @@
+{
+  "arch_crowd_share": 0,
+  "arch_regional_share": 1,
+  "domestic_site_count_unique_sum": 42575,
+  "generated_at_gmt0": "2026-12-07T23:47:43.912Z",
+  "jurisdiction_arch_coverage": {
+    "belarus": {
+      "crowd_share": 0,
+      "regional_sites": 1
+    },
+    "russia": {
+      "crowd_share": 0,
+      "frontier_conditioning_sites": 11712,
+      "regional_sites": 11712
+    },
+    "ukraine": {
+      "crowd_share": 0,
+      "regional_sites": 42575
+    }
+  },
+  "per_period": {
+    "stone_age": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "stone_age",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "eneolithic": {
+      "nugget_to_sill_ratio": 0.1655,
+      "period": "eneolithic",
+      "raw_nugget_to_sill_ratio": 0.1655,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "palaeometal": {
+      "nugget_to_sill_ratio": 0.0417,
+      "period": "palaeometal",
+      "raw_nugget_to_sill_ratio": 0.0417,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "early_metal_age": {
+      "nugget_to_sill_ratio": 0.0417,
+      "period": "early_metal_age",
+      "raw_nugget_to_sill_ratio": 0.0417,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "bronze_age": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "bronze_age",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "iron_age": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "iron_age",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "classical_antiquity": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "classical_antiquity",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "migration_period": {
+      "nugget_to_sill_ratio": 0.0417,
+      "period": "migration_period",
+      "raw_nugget_to_sill_ratio": 0.0417,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "middle_ages": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "middle_ages",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "early_modern_17_18c": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "early_modern_17_18c",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "modern": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "modern",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    },
+    "unspecified": {
+      "nugget_to_sill_ratio": 0.2821,
+      "period": "unspecified",
+      "raw_nugget_to_sill_ratio": 0.2821,
+      "raw_tau1_dimensionless": 1.0913,
+      "tau1_dimensionless": 1.0913
+    }
+  },
+  "project": "POLARIS",
+  "raw_tau1_dimensionless": 1.0913,
+  "source_provenance_breakdown": {
+    "belarus_ukraine_nas": {
+      "count": 42575,
+      "source_tier": "national_regional_register"
+    },
+    "crowd_share": 0,
+    "regional_share": 1
+  },
+  "tau1_dimensionless": 1.0913,
+  "tau2_dimensionless": 3.0244,
+  "urban_mask_applied": true,
+  "valid_cells": 15013,
+  "wls_covariates_active": true
+}

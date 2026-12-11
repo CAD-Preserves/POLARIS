@@ -1,0 +1,331 @@
+---
+title: "Towns and Cities of the Former Russian Empire During the Civil War"
+subtitle: "Urban Population Estimates for 8.053 Settlements Across the 48 Pre-War Provinces"
+date: "11 November 2026"
+authors_line: "Aust Kätzchen"
+emails:
+  - austkaeztchen@confoederatio.org
+hero_figure: "figures/russian_civil_war_regional_map.png"
+hero_caption: "The 48 pre-war provinces and 8.053 catalogued urban settlements, showing the 1920-1921 western frontier treaties and the interior cities affected by War Communism and the 1921-1922 famine."
+hero_label: "fig:hero"
+bibliography: russian_civil_war_literature_review.bib
+csl: ../../../_intellte/crd-mla-numeric.csl
+link-citations: true
+output:
+  pdf_document:
+    template: ../../../_intellte/template.tex
+    latex_engine: xelatex
+    keep_tex: false
+---
+
+```{r setup, include=FALSE}
+source("../../../_intellte/viscount_rmd_helpers.R")
+
+orig_render_figure_template <- render_figure_template
+render_figure_template <- function (arg0_file_path, arg1_options = NULL) {
+  options <- if (!is.null(arg1_options)) arg1_options else list()
+  options$placement <- "!htbp"
+  if (is.null(options$max_height) || identical(options$max_height, "none")) {
+    options$max_height <- "0.42\\textheight"
+  }
+  return(orig_render_figure_template(arg0_file_path, options))
+}
+```
+
+```{r load-gazetteer-data, include=FALSE}
+gaz_map <- jsonlite::fromJSON("russian_civil_war_settlements.json", simplifyVector = FALSE)
+sum_json <- jsonlite::fromJSON((if (file.exists("russian_civil_war_summary.json")) "russian_civil_war_summary.json" else "../../_shared/gis/russian_civil_war_summary.json"), simplifyVector = FALSE)
+
+all_entries <- unname(gaz_map)
+regs <- sum_json$regions
+reg_ids <- vapply(regs, function (r) as.character(r$id), character(1))
+reg_num_map <- setNames(seq_along(reg_ids), reg_ids)
+
+fmt_eu_pop <- function (arg0_val) {
+  if (is.null(arg0_val) || is.na(arg0_val)) return("-")
+  v <- as.numeric(arg0_val)
+  if (v >= 1000000) {
+    m <- round(v / 1000000, 2)
+    return(paste0(gsub("\\.", ",", as.character(m)), "M"))
+  }
+  if (v >= 1000) {
+    k <- round(v / 1000, 1)
+    return(paste0(gsub("\\.", ",", as.character(k)), "k"))
+  }
+  return(as.character(as.integer(round(v))))
+}
+
+fmt_eu_coord <- function (arg0_x) {
+  return(gsub("\\.", ",", as.character(round(as.numeric(arg0_x), 2))))
+}
+
+hyphenate_long_words <- function (arg0_str) {
+  s <- as.character(arg0_str)
+  known_map <- c(
+    "Novonikolaevsk" = "Novo-nikolaevsk",
+    "Dnepropetrovsk" = "Dnepro-petrovsk",
+    "Blagoveshchensk" = "Blago-veshchensk",
+    "Krasnokokshaysk" = "Krasno-kokshaysk",
+    "Starokonstantinov" = "Staro-konstantinov",
+    "Konstantinograd" = "Konstantino-grad",
+    "Krasnoarmeysk" = "Krasno-armeysk",
+    "Swietokrzyski" = "Swietok-rzyski",
+    "Kremenchuk" = "Kremen-chuk",
+    "Novocherkassk" = "Novocher-kassk",
+    "Aleksandrovsk-Grushevsky" = "Aleksan-drovsk-Grushevsky",
+    "Aleksandrovsk-Sakhalinsky" = "Aleksan-drovsk-Sakhalinsky",
+    "Makhachkala" = "Makhach-kala",
+    "Novokuznetsk" = "Novokuz-netsk",
+    "Monastyrskoe" = "Monastyr-skoe",
+    "Verkhneudinsk" = "Verkhne-udinsk",
+    "Petropavlovsk" = "Petropav-lovsk"
+  )
+  for (nm in names(known_map)) {
+    s <- gsub(nm, known_map[[nm]], s, fixed = TRUE)
+  }
+  s <- gsub("([A-Za-z]{7})([A-Za-z]{7,})", "\\1-\\2", s, perl = TRUE)
+  return(s)
+}
+
+get_p <- function (arg0_e, arg1_yr) {
+  v <- arg0_e$population[[arg1_yr]]
+  if (is.null(v)) return(NA_real_)
+  return(as.numeric(v))
+}
+
+build_reg48_df <- function (arg0_reg_nums) {
+  target_ids <- reg_ids[arg0_reg_nums]
+  sub_entries <- Filter(function (e) as.character(e$region_id) %in% target_ids, all_entries)
+  rows <- lapply(sub_entries, function (e) {
+    rnum <- reg_num_map[[as.character(e$region_id)]]
+    raw_oth <- if (length(e$other_names) > 0) unlist(e$other_names) else character(0)
+    oth_part <- if (length(raw_oth) > 0) paste0(" [", gsub("`", "'", raw_oth[1], fixed = TRUE), "]") else ""
+    coord_str <- paste0(fmt_eu_coord(e$coords[[1]]), "N, ", fmt_eu_coord(e$coords[[2]]), "E")
+    label_str <- hyphenate_long_words(paste0(e$name, oth_part, " (R", rnum, ")"))
+    data.frame(
+      `Settlement (Reg.)` = label_str,
+      `Coords` = coord_str,
+      `1914` = fmt_eu_pop(get_p(e, "1914")),
+      `1917` = fmt_eu_pop(get_p(e, "1917")),
+      `1918` = fmt_eu_pop(get_p(e, "1918")),
+      `1919` = fmt_eu_pop(get_p(e, "1919")),
+      `1920` = fmt_eu_pop(get_p(e, "1920")),
+      `1921` = fmt_eu_pop(get_p(e, "1921")),
+      `1922` = fmt_eu_pop(get_p(e, "1922")),
+      `1924` = fmt_eu_pop(get_p(e, "1924")),
+      `1926` = fmt_eu_pop(get_p(e, "1926")),
+      check.names = FALSE,
+      stringsAsFactors = FALSE
+    )
+  })
+  return(do.call(rbind, rows))
+}
+
+GAZ_COL_FRACS <- c(0.245, 0.115, rep(0.0545, 9))
+```
+
+# Abstract
+
+Between 1914 and 1926 the towns of the former Russian Empire went through two sharp upheavals. First World War evacuations emptied the western borderland cities of Riga, Liepaja, Kovno, Vilna and Warsaw while crowding rear garrison and railway towns in the interior; then food and fuel shortages under War Communism cut Petrograd by 70,2% and Moscow by nearly half between 1917 and 1920 before the New Economic Policy (*NEP*) and post-war refugee returns restored urban trade and industry. This gazetteer presents population figures for 8.053 urban and census-enumerated settlements across the 48 pre-war provinces (18,61M km²) between 1914 and 1926.
+
+# Methodology
+
+The settlement series are drawn from the 1914 Russian statistical yearbooks, the 1917 town census [@vseros1917gorod], the 28 August 1920 Russian census [@tsu1920perepis], the 1920 Finnish census [@svt1923finland], the 1920 and 1925 Latvian censuses [@skujenieks1927latvia], the 30 September 1921 Polish census [@gus1921skorowidz; @barwinski2015ethnic], the 15 February 1921 Czechoslovak census [@csr1924scitani], the 28 December 1922 Estonian census [@estonia1924rahvaloendus], the 17 September 1923 Lithuanian census [@lithuania1926gyventojai], Romanian municipal counts for Bessarabia and Bukovina [@tartakovsky2009bessarabia; @fondos2024bessarabia], the 15 March 1923 Soviet urban census [@tsu1923gorod] and the 17 December 1926 All-Union Census [@tsu1926vsesoyuznaya; @koenker1985urbanization; @volkov1930dinamika].
+
+```{r fig1-md-only, echo=FALSE, results='asis'}
+if (!knitr::is_latex_output()) {
+  render_figure_template(
+    "figures/russian_civil_war_regional_map.png",
+    list(
+      caption = "The 48 pre-war provinces and 8.053 catalogued urban settlements, showing the 1920-1921 western frontier treaties and the interior cities affected by War Communism and the 1921-1922 famine.",
+      label = "fig:hero",
+      span_columns = TRUE
+    )
+  )
+}
+```
+
+# Results
+
+## Regions 1 - 4: Former Congress Poland
+
+Table \ref{tab:reg1-4} gives population figures for 220 settlements across Warsaw, Plock and Lomza (Region 1), Piotrkow and Kalisz (Region 2), Lublin, Siedlce and Kholm (Region 3) and Radom, Kielce and Suwalki (Region 4) [@gus1921skorowidz; @barwinski2015ethnic; @gatrell1999whole].
+
+```{r table-reg1-4, echo=FALSE, results='asis'}
+render_table_template(
+  build_reg48_df(1:4),
+  list(
+    caption = "Urban populations in the ten Vistula provinces, showing the 1915 evacuation losses in Warsaw, Lodz and Lublin and post-1921 recovery under the Second Polish Republic.",
+    label = "tab:reg1-4",
+    col_fracs = GAZ_COL_FRACS
+  )
+)
+```
+
+## Regions 5 - 9: Baltic Provinces and Finland
+
+Table \ref{tab:reg5-9} covers 270 ports and inland settlements across Estland (Region 5), Livland (Region 6), Courland (Region 7), Southern Finland (Region 8) and Interior and Northern Finland (Region 9) [@myrskyla2023finnish; @rantala2020warvictims; @gusachenko2021latvia; @estonia1924rahvaloendus; @skujenieks1927latvia; @svt1923finland].
+
+```{r table-reg5-9, echo=FALSE, results='asis'}
+render_table_template(
+  build_reg48_df(5:9),
+  list(
+    caption = "Urban populations in the Baltic provinces and Finland, reflecting factory evacuations from Riga and Courland (1915-1917) and the 1918 Finnish Civil War.",
+    label = "tab:reg5-9",
+    col_fracs = GAZ_COL_FRACS
+  )
+)
+```
+
+## Regions 10 - 16: Lithuania, Belarus, Galicia, Bukovina and Bessarabia
+
+Table \ref{tab:reg10-16} lists 851 settlements across Kovno (Region 10), Vilna and Grodno (Region 11), Minsk (Region 12), Vitebsk and Mogilev (Region 13), Eastern Galicia (Region 14), Bukovina and Subcarpathian Rus (Region 15) and Bessarabia (Region 16) [@balkelis2018war; @marcinkevicius2026lithuania; @cichoracki2014polesia; @mick2016galicia; @tartakovsky2009bessarabia; @bondarenko2019bessarabia].
+
+```{r table-reg10-16, echo=FALSE, results='asis'}
+render_table_template(
+  build_reg48_df(10:16),
+  list(
+    caption = "Urban populations across the Lithuanian, Belarusian, Galician, Carpathian and Bessarabian borderlands from the 1915 evacuations to the post-1921 treaty borders.",
+    label = "tab:reg10-16",
+    col_fracs = GAZ_COL_FRACS
+  )
+)
+```
+
+## Regions 17 - 24: Ukraine, Novorossiya and Crimea
+
+Table \ref{tab:reg17-24} gives figures for 1.676 settlements across Volhynia (Region 17), Podolia (Region 18), Kyiv (Region 19), Chernigov and Poltava (Region 20), Kharkov (Region 21), Kherson (Region 22), Ekaterinoslav (Region 23) and Taurida (Region 24) [@abramson1999prayer; @veidlinger2021midst; @kulchytsky2015demohrafichni; @kolesnikov2025zarubezhe].
+
+```{r table-reg17-24, echo=FALSE, results='asis'}
+render_table_template(
+  build_reg48_df(17:24),
+  list(
+    caption = "Urban populations in Ukraine and Crimea, showing the contraction of Kyiv, Odessa and the Donbas towns during 1918-1922 and the growth of Kharkov as the Ukrainian Soviet capital.",
+    label = "tab:reg17-24",
+    col_fracs = GAZ_COL_FRACS
+  )
+)
+```
+
+## Regions 25 - 31: Petrograd, Northern Russia, Moscow and the Central Provinces
+
+Table \ref{tab:reg25-31} covers 1.618 cities and settlements across Saint Petersburg (Region 25), Novgorod, Pskov and Olonets (Region 26), Arkhangelsk and Vologda (Region 27), Moscow (Region 28), the Central Industrial Ring (Region 29) and the Central Black-Earth Belt (Regions 30-31) [@koenker1985urbanization; @tsu1920perepis; @dyachkov2021tambov; @tsu1926vsesoyuznaya].
+
+```{r table-reg25-31, echo=FALSE, results='asis'}
+render_table_template(
+  build_reg48_df(25:31),
+  list(
+    caption = "Urban populations in Northern and Central European Russia, illustrating the severe 1918-1920 urban flight from Petrograd, Moscow and the textile towns and their recovery under the NEP.",
+    label = "tab:reg25-31",
+    col_fracs = GAZ_COL_FRACS
+  )
+)
+```
+
+## Regions 32 - 40: The Volga Basin, North Caucasus and the Urals
+
+Table \ref{tab:reg32-40} lists 2.252 settlements across the Middle Volga (Region 32), Samara and Saratov (Region 33), Astrakhan (Region 34), the Don Cossack Host (Region 35), Kuban and Black Sea (Region 36), Stavropol and Terek (Region 37), Dagestan (Region 38), Perm and Vyatka (Region 39) and Ufa and Orenburg (Region 40) [@wheatcroft1981famine; @patenaude2002big; @polyakov2005povolzhskiy; @venkov2018kazachestvo; @feldman2001ural].
+
+```{r table-reg32-40, echo=FALSE, results='asis'}
+render_table_template(
+  build_reg48_df(32:40),
+  list(
+    caption = "Urban populations along the Volga, in the North Caucasus and in the Urals across the 1918-1920 Civil War campaigns and the 1921-1922 Volga-Ural famine.",
+    label = "tab:reg32-40",
+    col_fracs = GAZ_COL_FRACS
+  )
+)
+```
+
+## Regions 41 - 48: Siberia and the Far East
+
+Table \ref{tab:reg41-48} gives population figures for 1.166 settlements across Southern Tobolsk and Omsk (Region 41), the Ob-Irtysh North (Region 42), Tomsk and Altai (Region 43), Altai-Sayan and Tuva (Region 44), Krasnoyarsk and Irkutsk (Region 45), Yenisei-Turukhansk and the Lena Goldfields (Region 46), Transbaikalia and Yakutia (Region 47) and Priamurye and Sakhalin (Region 48) [@smele2015russian; @borodin2012siberia; @tumurkhonova2009buryat; @temirgaleev2017primorye].
+
+```{r table-reg41-48, echo=FALSE, results='asis'}
+render_table_template(
+  build_reg48_df(41:48),
+  list(
+    caption = "Urban populations across Siberia and the Far East, showing the 1919 refugee influx into Omsk and the rapid growth of Novo-nikolaevsk along the Trans-Siberian Railway.",
+    label = "tab:reg41-48",
+    col_fracs = GAZ_COL_FRACS
+  )
+)
+```
+
+# Appendix
+
+## Regional Urban Summary
+
+Table \ref{tab:reg48-summary} compares the area, number of catalogued towns, total regional population (1914, 1922 and 1926) and combined population of the catalogued settlements (1914, 1920 and 1926) across each of the 48 pre-war provinces.
+
+```{r table-reg48-summary, echo=FALSE, results='asis'}
+fmt_k_or_m <- function (arg0_val_k) {
+  val_k <- as.numeric(arg0_val_k)
+  if (val_k >= 1000) {
+    return(paste0(gsub("\\.", ",", as.character(round(val_k / 1000, 2))), "M"))
+  }
+  return(paste0(gsub("\\.", ",", as.character(round(val_k, 1))), "k"))
+}
+
+clean_reg_label <- function (nm) {
+  s <- trimws(strsplit(strsplit(as.character(nm), "\\(")[[1]][1], ":")[[1]][1])
+  s <- sub("^15\\. .*$", "15. Bukovina & Subcarpathian Rus", s)
+  s <- sub("^43\\. .*$", "43. Tomsk & Altai", s)
+  s <- sub("^47\\. .*$", "47. Transbaikal & Yakutsk Oblasts", s)
+  s <- sub("^48\\. .*$", "48. Priamurye, Amur & Sakhalin", s)
+  return(s)
+}
+
+sum_rows <- lapply(seq_along(regs), function (i) {
+  r <- regs[[i]]
+  rid <- as.character(r$id)
+  sub_e <- Filter(function (e) identical(as.character(e$region_id), rid), all_entries)
+  n_c <- length(sub_e)
+  u14 <- sum(vapply(sub_e, function (e) get_p(e, "1914"), numeric(1)), na.rm = TRUE) / 1000.0
+  u20 <- sum(vapply(sub_e, function (e) get_p(e, "1920"), numeric(1)), na.rm = TRUE) / 1000.0
+  u26 <- sum(vapply(sub_e, function (e) get_p(e, "1926"), numeric(1)), na.rm = TRUE) / 1000.0
+  short_nm <- clean_reg_label(r$name)
+  data.frame(
+    `Province / Region` = short_nm,
+    `Area (km2)` = fmt_eu_pop(r$area_km2),
+    `Towns` = as.character(n_c),
+    `Reg 1914` = fmt_k_or_m(r$population_k[["1914"]]),
+    `Reg 1922` = fmt_k_or_m(r$population_k[["1922"]]),
+    `Reg 1926` = fmt_k_or_m(r$population_k[["1926"]]),
+    `Urb 1914` = fmt_k_or_m(u14),
+    `Urb 1920` = fmt_k_or_m(u20),
+    `Urb 1926` = fmt_k_or_m(u26),
+    check.names = FALSE,
+    stringsAsFactors = FALSE
+  )
+})
+
+tot_u14 <- sum(vapply(all_entries, function (e) get_p(e, "1914"), numeric(1)), na.rm = TRUE) / 1000.0
+tot_u20 <- sum(vapply(all_entries, function (e) get_p(e, "1920"), numeric(1)), na.rm = TRUE) / 1000.0
+tot_u26 <- sum(vapply(all_entries, function (e) get_p(e, "1926"), numeric(1)), na.rm = TRUE) / 1000.0
+
+tot_row <- data.frame(
+  `Province / Region` = "Total (All 48 Pre-War Regions)",
+  `Area (km2)` = fmt_eu_pop(sum_json$total_area_km2),
+  `Towns` = as.character(length(all_entries)),
+  `Reg 1914` = fmt_k_or_m(sum_json$totals_k_by_year[["1914"]]),
+  `Reg 1922` = fmt_k_or_m(sum_json$totals_k_by_year[["1922"]]),
+  `Reg 1926` = fmt_k_or_m(sum_json$totals_k_by_year[["1926"]]),
+  `Urb 1914` = fmt_k_or_m(tot_u14),
+  `Urb 1920` = fmt_k_or_m(tot_u20),
+  `Urb 1926` = fmt_k_or_m(tot_u26),
+  check.names = FALSE,
+  stringsAsFactors = FALSE
+)
+
+render_table_template(
+  rbind(do.call(rbind, sum_rows), tot_row),
+  list(
+    caption = "Provincial areas, number of catalogued settlements, total regional populations (1914, 1922 and 1926) and combined urban populations (1914, 1920 and 1926).",
+    label = "tab:reg48-summary",
+    col_fracs = c(0.28, 0.07, 0.055, rep(0.068, 6))
+  )
+)
+```
+
+# Sources

@@ -1,0 +1,23 @@
+{
+  "domain": "sites_ia_ras",
+  "verified_by": "visual_auditor_agent",
+  "verified_at_utc": "2026-12-05T10:22:39Z",
+  "inspected_sheets": [
+    {
+      "file": "kriged_periods_overview.png",
+      "inspected_via_read_file": true,
+      "river_coastal_alignment_verified": true,
+      "zero_isotropic_voronoi_blobs": true,
+      "zero_modern_border_cliffs": true,
+      "cartographic_notes": "4-panel mid-period audit (unclipped): (A) 59 observation catchments across European Russia, North Caucasus, Volga, and 1 Western Siberian site (~85E, 51N) aligned with NE 50m rivers; (B) 07_classical_antiquity_e6.png shows smooth non-stationary Matern intensity following Volga-Don-Kuban corridors and Urals with zero Voronoi circles; (C) popc_1000.png preserves crisp 5-arcminute fluvial and steppe-forest relief up to ~100+ inh/cell without Moscow/St Petersburg urban backprojection; (D) log10 gradient sharpness shows organic ecological transitions and zero artificial internal border cliffs."
+    },
+    {
+      "file": "population_benchmarks_overview.png",
+      "inspected_via_read_file": true,
+      "river_coastal_alignment_verified": true,
+      "zero_isotropic_voronoi_blobs": true,
+      "zero_modern_border_cliffs": true,
+      "cartographic_notes": "4-panel late-period benchmark audit (unclipped): (A) 59 observation catchments over NE 50m coastline/rivers spanning -180 to +180 longitude (due to Chukotka antimeridian span); (B) 11_modern_e18.png shows crisp multi-scale kriged intensity across European Russia, Caucasus, Urals, and Siberian river valleys with zero Manhattan diamonds (max_anisotropy 1.2242); (C) popc_900.png retains fine 5-arcminute fluvial corridors along Volga, Don, Kuban, Ob, and Lena without blurry blobs; (D) gradient sharpness confirms crisp relief (min_dx_mean 0.1625, min_hp15_mean 0.2417) with zero unnatural border walls."
+    }
+  ]
+}

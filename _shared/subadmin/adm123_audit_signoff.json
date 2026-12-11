@@ -1,0 +1,488 @@
+{
+  "approved_at": "2026-12-07T03:30:14.288Z",
+  "auditor_conv_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+  "auditor_role": "viscount_adm123_auditor",
+  "layers_verified": [
+    {
+      "adm_level": 1,
+      "layer_id": "polaris_adm1_medieval_tsardom",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1000.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1500.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1700.png"
+      ],
+      "recorded_at": "2026-12-07T00:28:37.456Z",
+      "source": "Franklin & Shepard (1996); Nasonov (1951); Vodarsky (1977); Khalikov & Smirnov; Egorov (1985); HURI Hetmanate",
+      "tier": "hgis_vector"
+    },
+    {
+      "adm_level": 1,
+      "layer_id": "polaris_adm1_modern_1991_2026",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_2000.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_2024.png"
+      ],
+      "recorded_at": "2026-12-07T00:28:37.843Z",
+      "source": "Natural Earth 10m Admin1; OpenHistoricalMap; Rosstat, Ukrstat, Belstat Censuses (2001-2024)",
+      "tier": "hgis_vector"
+    },
+    {
+      "adm_level": 2,
+      "layer_id": "polaris_adm2_empire_uezdy_1820_1917",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1820.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1850.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1900.png"
+      ],
+      "recorded_at": "2026-12-07T00:28:37.992Z",
+      "source": "Harvard Imperiia Project Piadyshev 1820s, 1856 & 1897 Uezd Boundaries; 1897 Imperial Census (Wikidata P1082)",
+      "tier": "hgis_vector"
+    },
+    {
+      "adm_level": 2,
+      "layer_id": "polaris_adm2_modern_districts_1991_2026",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_2000.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_2024.png"
+      ],
+      "recorded_at": "2026-12-07T00:28:38.286Z",
+      "source": "geoBoundaries RUS/BLR/UKR ADM2; UKR Pre-2020 495 Raions & Resolution 807-IX; Rosstat/Belstat/Ukrstat & Kontur Aggregated",
+      "tier": "hgis_vector"
+    },
+    {
+      "adm_level": 1,
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1930.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1950.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1980.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1920.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1930.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1930.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1950.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1980.png"
+      ],
+      "recorded_at": "2026-12-07T02:17:10.314Z",
+      "source": "TsSU 1920 Census; BSSR 1926/1940/1945-1953 & UkrSSR 1929-1930 Plates; ATD USSR 1930; OHM 1922-1991; Soviet Censuses 1926-1989",
+      "tier": "hgis_vector"
+    },
+    {
+      "adm_level": 2,
+      "layer_id": "polaris_adm2_soviet_ao_okrugs_1923_1991",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1930.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1950.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1980.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/qa_adm2_1930.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/qa_adm2_1950.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/qa_adm2_1980.png"
+      ],
+      "recorded_at": "2026-12-07T02:17:19.385Z",
+      "source": "OpenHistoricalMap Soviet AOs & National Okrugs (1923-1991); ATD USSR 1930; Soviet Censuses 1926-1989",
+      "tier": "hgis_vector"
+    },
+    {
+      "adm_level": 3,
+      "layer_id": "polaris_adm3_modern_municipal_1992_2026",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/POLARIS_adm3_2000.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/POLARIS_adm3_2024.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/qa_adm3_2000.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/qa_adm3_2024.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/qa_adm3_2026.png"
+      ],
+      "recorded_at": "2026-12-07T02:17:29.166Z",
+      "source": "geoBoundaries Ukraine Hromadas (ADM3); OpenStreetMap / Rosstat Russia Municipal Formations (ADM3); Belstat Belarus Rural Councils (Selsoviets); Rosstat/Ukrstat/Belstat Censuses 2001-2024",
+      "tier": "hgis_vector"
+    },
+    {
+      "adm_level": 1,
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "pngs": [
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1730.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1820.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1850.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1900.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1730.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1740.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1750.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1760.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1770.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1730.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1740.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1750.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1760.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1770.png",
+        "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1900.png"
+      ],
+      "recorded_at": "2026-12-07T03:00:38.573Z",
+      "source": "PSZ 1727-1775 Reforms (Novgorod/Arkhangel/Moscow/Belgorod/Voronezh); Kabuzan (1963); Harvard Imperiia Project (1820s/1856/1897 Census); OHM",
+      "tier": "hgis_vector"
+    }
+  ],
+  "protocol_version": "9.0_adm123_swarm",
+  "region": "POLARIS",
+  "round": 3,
+  "status": "APPROVED",
+  "summary_notes": [
+    {
+      "note": "Protocol 9.0 Round 3 APPROVED: Verified all 8 layers and 44 ADM1/ADM2/ADM3 + blind/zoom + composite QA plots via read_file. Round 1-2 defects resolved: 1730-1770 central European Russia (Yaroslavl/Kostroma/Vladimir/Tambov) and Chukotka 180-deg holes sealed; 1930 ADM1 deduplicated (74/74), Middle Volga & Transbaikal sealed, BSSR okrugs fixed; 1930 ADM2 deduplicated (12/12); ADM1/2/3 per-level raster & vector QA plots clean."
+    }
+  ],
+  "verified_by_separate_auditor": true,
+  "visual_audits": [
+    {
+      "audited_at": "2026-12-07T00:39:18.691Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_medieval_tsardom",
+      "notes": "Inspected 16 divisions: Novgorod Land, Polotsk, Chernigov, Kyiv, Volga Bulgaria, Kimek-Bashkir, Oghuz-Pecheneg, Alania cleanly tiled along NE coastlines.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1000.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:39:24.192Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_medieval_tsardom",
+      "notes": "Inspected 31 divisions: Novgorod pyatiny (Obonezhskaya, Bezhetskaya), Dvina, Vladimir, Polotsk-Vitebsk, Great Perm, Tyumen-Sibir, Golden Horde uluses cleanly mapped.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1500.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:39:32.491Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_medieval_tsardom",
+      "notes": "Inspected 42 divisions (22 enumerated): Pomorye, Zamoskovny Krai (3.6M), Cossack Hetmanate (1.4M), Bashkir-Ufa, Tobolsk, Yeniseysk, Yakutsk, Okhotsk-Kamchatka.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1700.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:39:39.125Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "Inspected 75 divisions (58 enumerated) + 46-unit dense zoom: Arkhangelsk, Vologda, Perm, Omsk, Yeniseysk, Irkutsk, Yakutsk, Okhotsk, Kamchatka, Masovia, Volhynia.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1820.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:39:44.000Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "Inspected 67 divisions (57 enumerated) + 36-unit dense zoom: Arkhangelsk, Perm, Orenburg, Caucasus, Georgia, Omsk, Yeniseysk, Irkutsk, Yakutsk, Kamchatka clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1850.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:39:48.493Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "Inspected 88 divisions (88 enumerated) + 50-unit dense zoom: Samara, Ufa, Kharkov, Kiev (3.6M), Primorskaya, Sakhalin, Transbaikal cleanly rendered across 180 deg.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1900.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:40:56.943Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "Inspected 109 divisions (104 enumerated) + 65-unit dense zoom: RSFSR, UkSSR, BSSR oblasts, Baltics, Yakut ASSR, Khabarovsk/Primorsky, Velikiye Luki, Kaliningrad clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1950.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:40:57.138Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "Inspected 106 divisions (103 enumerated) + 60-unit dense zoom: Murmansk, Arkhangelsk, Komi, Tyumen, Krasnoyarsk, Yakut ASSR, Magadan, Kamchatka, UkSSR/BSSR clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1980.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:40:57.362Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "Inspected 59 Civil War divisions (51 enumerated, 8 Far East/Siberia nulls): European RSFSR, Ukraine, Bashkir ASSR, Siberia, Far Eastern Republic cleanly rendered.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1920.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:40:57.526Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_modern_1991_2026",
+      "notes": "Inspected 122 divisions (122 enumerated) + 61-unit dense zoom: post-Soviet Russian subjects (incl. Taymyr, Evenk, Koryak AOs), Ukraine, Belarus all enumerated cleanly.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_2000.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:40:57.694Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_modern_1991_2026",
+      "notes": "Inspected 117 divisions (117 enumerated) + 63-unit dense zoom: amalgamated Krasnoyarsk/Kamchatka/Perm Krais, Sakha, Chukotka, Ukraine, Belarus oblasts completely clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_2024.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:51.503Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_empire_uezdy_1820_1917",
+      "notes": "Inspected 555 Imperial uezds + 321-unit dense zoom: Kola, Mezen, Beryozov, Enisejsk, Zhigansk, Verkhoyansk, Nerchinsk, European Russia uezds cleanly tiled.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1820.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:51.619Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_empire_uezdy_1820_1917",
+      "notes": "Inspected 559 Imperial uezds + 325-unit dense zoom: Omsk, Chelyabinsk, Uralsk, Orenburg, Tambov, Vladimir, Vilna, Tiraspol, Siberian okrugs clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1850.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:51.732Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_empire_uezdy_1820_1917",
+      "notes": "Inspected 560 uezds (461 enumerated) + 325-unit dense zoom: realistic 1897 census totals (Orenburg 556k, Tambov 422k, Minusinsk 300k, Kola 9k), zero scaling spikes.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1900.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:52.045Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_soviet_ao_okrugs_1923_1991",
+      "notes": "Inspected 10 divisions (9 enumerated): Yamalo-Nenets (49k), Taymyr (28k), Evenk (9k), Chukotka (40k), Kamchatka Oblast (165k inside Khabarovsk), Jewish AO, Khakas, Gorno-Altai.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1950.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:52.182Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_soviet_ao_okrugs_1923_1991",
+      "notes": "Inspected 11 divisions (11 enumerated): Yamalo-Nenets (178k), Khanty-Mansi (619k), Taymyr (46k), Evenk (17k), Chukotka (142k), Khakas (505k), Gorno-Altai (174k), Jewish AO (191k).",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1980.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:52.290Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_modern_districts_1991_2026",
+      "notes": "Inspected 2938 districts (2320 enumerated) + 1296-unit dense zoom: geoBoundaries RUS/BLR/UKR pre-2020 raions cleanly tiled; note Ukraine 2000 ADM2 unenumerated.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_2000.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:52.391Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_modern_districts_1991_2026",
+      "notes": "Inspected 2583 districts (2531 enumerated) + 1223-unit dense zoom: post-2020 Ukraine amalgamated raions (Sumy 449k, Shostka 188k), Belarus, and Russian raions clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_2024.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:52.542Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm3_modern_municipal_1992_2026",
+      "notes": "Inspected 17502 ADM3 units + 7648-unit dense zoom: Russian poseleniya and Belarus selsoviets cleanly tiled, northern mezhselennye territorii appropriately unpopulated.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/POLARIS_adm3_2000.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T00:41:52.725Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm3_modern_municipal_1992_2026",
+      "notes": "Inspected 18976 ADM3 units (18883 enumerated) + 8074-unit dense zoom: Ukraine 2020 hromadas (Burynska 25k, Yahotynska 36k, Vovchanska 43k), Belarus selsoviets, Russian poseleniya.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/POLARIS_adm3_2024.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:05.178Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "Inspected ADM1 1900 raster QA: 88 units (enum=88, null=0), 120.6M pop, seamless coverage across European Russia, Ukraine, Belarus, Caucasus, and Siberia across 180 deg.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1900.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:35.343Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "PASS Round 2: Deduplicated 74 units (74/74 enumerated), Middle Volga Krai (6.8M) and Transbaikal holes sealed, Central-Chernozem & Ural Oblast duplicates removed, BSSR okrugs fixed.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1930.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:35.448Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "PASS Round 2: 74/74 enumerated (124.68M pop), zero white interior holes across Middle Volga/Transbaikal/Arctic, Kalinin Okruh 2.24M collision fixed, zero yellow density spike.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1930.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:35.570Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "PASS Round 2: ADM1 1930 raster QA confirms 74/74 enumerated units matching shard 1:1 with sealed Middle Volga, Transbaikal, Arctic islands, and clean BSSR okrug densities.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1930.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:35.674Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "PASS Round 2: ADM1 1950 raster QA shows 109 units (104 enumerated, 5 unenumerated Baltic/Moldavian/western BSSR units, 140.0M pop), seamless across RSFSR/UkSSR/BSSR and Chukotka.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1950.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:35.815Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_soviet_1920_1991",
+      "notes": "PASS Round 2: ADM1 1980 raster QA shows 106 units (103 enumerated, 3 Baltic/Moldavian nulls, 187.25M pop), clean across all RSFSR, Ukrainian SSR, and Belarusian SSR oblasts.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1980.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:35.920Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_soviet_ao_okrugs_1923_1991",
+      "notes": "PASS Round 2: Deduplicated to 12 units (12/12 enumerated), single Kalmyk AO (142k), Murmansk Okrug (23k), Nenets NO (14k), Komi-Zyryan AO (207k), Votyak AO, Mordovian AO, Oyrot AO.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/POLARIS_adm2_1930.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:36.022Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_soviet_ao_okrugs_1923_1991",
+      "notes": "PASS Round 2: ADM2 1930 raster QA confirms 12/12 enumerated units (3.56M pop) with single Kalmyk AO polygon and clean Log10 density plot across all AOs and okrugs.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/qa_adm2_1930.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:36.128Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_soviet_ao_okrugs_1923_1991",
+      "notes": "PASS Round 2: ADM2 1950 raster QA shows 10 units (9 enumerated, 1.11M pop), Yamalo-Nenets, Taymyr, Evenk, Chukotka, Kamchatka Oblast, Khakas, Gorno-Altai, Jewish AO clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/qa_adm2_1950.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:27:36.226Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm2_soviet_ao_okrugs_1923_1991",
+      "notes": "PASS Round 2: ADM2 1980 raster QA shows 11 units (11/11 enumerated, 2.66M pop), Nenets, Yamalo-Nenets, Khanty-Mansi, Taymyr, Evenk, Chukotka, Khakas, Jewish AO, Karachay-Cherkess.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm2/qa_adm2_1980.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:28:07.045Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm3_modern_municipal_1992_2026",
+      "notes": "PASS Round 2: ADM3 2000 raster QA shows 16,179 Russian poseleniya and Belarus selsoviets cleanly tiled, northern mezhselennye territorii appropriately unpopulated.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/qa_adm3_2000.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:28:07.156Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm3_modern_municipal_1992_2026",
+      "notes": "PASS Round 2: ADM3 2024 raster QA shows 17,635 units (17,545 enumerated, 121.49M pop) across Ukraine hromadas, Belarus selsoviets, and Russian poseleniya cleanly.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/qa_adm3_2024.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T02:28:07.248Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm3_modern_municipal_1992_2026",
+      "notes": "PASS Round 2: ADM3 2026 raster QA shows 17,635 units (17,545 enumerated, 121.49M pop) across Ukraine hromadas, Belarus selsoviets, and Russian poseleniya cleanly.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm3/qa_adm3_2026.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:13:42.952Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: 27 divisions (23 enumerated), Yaroslavl-Kostroma-Vladimir-Belozersk-Galich-Tambov holes completely sealed across Novgorod, Arkhangelogorod, Moscow, Voronezh, Kazan, Siberia 180-deg clean.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/POLARIS_adm1_1730.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:13:43.062Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: ADM1 1730 raster QA (26 units, 10.87M pop) shows zero central European Russia holes across Moscow, Novgorod, Arkhangelogorod, Voronezh, Kazan, and seamless Chukotka.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1730.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:13:43.169Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: ADM1 1740 raster QA (26 units, 11.60M pop) shows zero interior holes across Yaroslavl-Kostroma-Vladimir-Tambov and clean Log10 density across European and Siberian governorates.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1740.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:13:43.369Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: ADM1 1750 raster QA (28 units, 13.28M pop) shows zero interior holes across central European Russia, Orenburg Governorate added, and clean 180-deg Chukotka.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1750.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:13:43.565Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: ADM1 1760 raster QA (28 units, 14.55M pop) shows zero interior holes across Yaroslavl-Kostroma-Vladimir-Tambov and seamless boundaries across PSZ 1727-1775 governorates.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1760.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:13:43.707Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: ADM1 1770 raster QA (30 units, 17.24M pop) shows zero interior holes across European Russia, Little Russia & Novorossiya, and clean Siberia across 180 deg.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/adm1/qa_adm1_1770.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:14:36.439Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: Composite 1730 QA (26 units, 10.87M pop) verified completely hole-free across central European Russia, Tambov gap sealed, and Chukotka solid across 180 deg.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1730.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:14:36.536Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: Composite 1740 QA (26 units, 11.60M pop) verified completely hole-free across central European Russia and Siberia.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1740.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:14:36.628Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: Composite 1750 QA (28 units, 13.28M pop) verified completely hole-free across central European Russia, Orenburg, and Siberia.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1750.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:14:36.720Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: Composite 1760 QA (28 units, 14.55M pop) verified completely hole-free across central European Russia, Orenburg, and Siberia.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1760.png",
+      "status": "PASS"
+    },
+    {
+      "audited_at": "2026-12-07T03:14:36.818Z",
+      "auditor_id": "ce22b744-8f81-4de3-bfad-08bb1d3052a0",
+      "layer_id": "polaris_adm1_empire_1727_1917",
+      "notes": "PASS Round 3: Composite 1770 QA (30 units, 17.24M pop) verified completely hole-free across central European Russia, Little Russia, and Siberia.",
+      "png": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/qa_1770.png",
+      "status": "PASS"
+    }
+  ],
+  "worker_conv_id": "e922d17e-e067-45fb-93f0-fd4d3ae369b7"
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "4.0_adm123_attestation",
+  "region": "POLARIS",
+  "updated_at_utc": "2026-12-07T02:55:59Z",
+  "entries": [
+    {
+      "year_start": -10000,
+      "year_end": 500,
+      "adm1": "unattested",
+      "adm2": "unattested",
+      "adm3": "unattested",
+      "reason": "Pre-600 AD Classical, Migration-Period, and Iron Age communities across Eastern Europe and Siberia lack attested contemporaneous territorial sub-administrative divisions."
+    },
+    {
+      "year_start": 600,
+      "year_end": 900,
+      "adm1": "partially_attested",
+      "adm2": "unattested",
+      "adm3": "unattested",
+      "reason": "Volga Bulgaria, Khazar Khaganate wings, Byzantine Cherson, and Alania attested along southern peripheries; northern forest and steppe lack territorial sub-administrative units."
+    },
+    {
+      "year_start": 980,
+      "year_end": 1500,
+      "adm1": "attested",
+      "adm2": "unattested",
+      "adm3": "unattested",
+      "reason": "Kievan Rus' appanage principalities, Novgorod Republic lands and pyatiny, Volga Bulgaria, Golden Horde uluses, and GDL voivodeships attested at ADM1; lower districts lack complete cartography."
+    },
+    {
+      "year_start": 1500,
+      "year_end": 1707,
+      "adm1": "attested",
+      "adm2": "unattested",
+      "adm3": "unattested",
+      "reason": "Tsardom of Russia razryady, Novgorod pyatiny, Polish-Lithuanian voivodeships, and Cossack Hetmanate attested at ADM1; local uezds lack complete Empire-wide boundary geometry."
+    },
+    {
+      "year_start": 1708,
+      "year_end": 1819,
+      "adm1": "attested",
+      "adm2": "unattested",
+      "adm3": "unattested",
+      "reason": "Petrine 1708 governorates, 1727-1775 provincial divisions, and Catherine II's 1775-1815 namestnichestva/gubernii attested at ADM1; systematic Empire-wide ADM2 uezd mapping starts in 1820."
+    },
+    {
+      "year_start": 1820,
+      "year_end": 1917,
+      "adm1": "attested",
+      "adm2": "attested",
+      "adm3": "unattested",
+      "reason": "Russian Empire governorates/oblasts attested at ADM1 and Piadyshev/Imperial uezds attested at ADM2 (560+ uezds); rural volosti (ADM3) lack complete vector boundaries."
+    },
+    {
+      "year_start": 1918,
+      "year_end": 1922,
+      "adm1": "attested",
+      "adm2": "unattested",
+      "adm3": "unattested",
+      "reason": "Revolutionary and Civil War governorates, early ASSRs, and Far Eastern Republic attested at ADM1; rapid frontline changes preclude complete ADM2/ADM3 boundary mapping."
+    },
+    {
+      "year_start": 1923,
+      "year_end": 1991,
+      "adm1": "attested",
+      "adm2": "attested_partial",
+      "adm3": "unattested",
+      "reason": "Soviet oblasts, krais, ASSRs, early okruhs, and non-oblast SSRs attested at ADM1 (85-112 divisions); autonomous oblasts and autonomous okrugs attested at ADM2."
+    },
+    {
+      "year_start": 1991,
+      "year_end": 2019,
+      "adm1": "attested",
+      "adm2": "attested",
+      "adm3": "attested_partial",
+      "reason": "Post-Soviet Russian federal subjects, Ukrainian oblasts, and Belarusian oblasts at ADM1; all raions/municipal districts at ADM2 (incl. 495 pre-2020 Ukraine raions); Russia poseleniya & Belarus selsoviets at ADM3 (northern Russian mezhselennye territorii & single-tier urban okrugs lack ADM3)."
+    },
+    {
+      "year_start": 2020,
+      "year_end": 2026,
+      "adm1": "attested",
+      "adm2": "attested",
+      "adm3": "attested",
+      "reason": "Full ADM1/ADM2/ADM3 hierarchy across Russia, Ukraine (138 amalgamated raions & 1,474 hromadas), and Belarus (118 districts & 1,339 selsoviets/city districts); unincorporated Siberian inter-settlement territories lack an ADM3 tier by law."
+    }
+  ]
+}

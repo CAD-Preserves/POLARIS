@@ -1,0 +1,385 @@
+---
+title: "Towns, Fortresses and Siberian Ostrogi in the Age of Muscovy"
+subtitle: "Town and Fortress Populations from the Rise of Muscovy to the Treaty of Nystad"
+date: "11 November 2026"
+authors_line: "Aust Kätzchen"
+emails:
+  - austkaeztchen@confoederatio.org
+hero_figure: "figures/tsardom_of_russia_regional_map.png"
+hero_caption: "The 38 historical regions and 3.886 catalogued towns, fortresses and Siberian river outposts across Eastern Europe and Northern Asia from 1400AD to 1721AD."
+hero_label: "fig:hero"
+bibliography: tsardom_of_russia_literature_review.bib
+csl: ../../../_intellte/crd-mla-numeric.csl
+link-citations: true
+output:
+  pdf_document:
+    template: ../../../_intellte/template.tex
+    latex_engine: xelatex
+    keep_tex: false
+---
+
+```{r setup, include=FALSE}
+source("../../../_intellte/viscount_rmd_helpers.R")
+
+# Ensure all tables render inline at 10pt body font size without horizontal overflow or float page isolation,
+# and replace em/en-dashes with plain hyphens (-).
+sanitize_latex_text <- function (arg0_text, arg1_in_table = FALSE) {
+  text <- as.character(arg0_text)
+  if (length(text) == 0 || is.na(text) || !nzchar(text)) return("")
+  text <- gsub("`", "", text, fixed = TRUE)
+  parts <- strsplit(text, "(?<=\\$)|(?=\\$)", perl = TRUE)[[1]]
+  in_math <- FALSE
+  out_parts <- character(length(parts))
+  for (i in seq_along(parts)) {
+    p <- parts[i]
+    if (identical(p, "$")) {
+      in_math <- !in_math
+      out_parts[i] <- "$"
+    } else if (in_math) {
+      p <- gsub("\u2192", " \\rightarrow ", p, fixed = TRUE)
+      p <- gsub("\u00d7", " \\times ", p, fixed = TRUE)
+      p <- gsub("\u0394", "\\Delta ", p, fixed = TRUE)
+      p <- gsub("\u00b2", "^2", p, fixed = TRUE)
+      p <- gsub("\u2013", "-", p, fixed = TRUE)
+      p <- gsub("\u2014", "-", p, fixed = TRUE)
+      p <- gsub("---", "-", p, fixed = TRUE)
+      p <- gsub("--", "-", p, fixed = TRUE)
+      p <- gsub("(?<!\\\\)%", "\\\\%", p, perl = TRUE)
+      out_parts[i] <- p
+    } else {
+      p <- gsub("\u2192", " to ", p, fixed = TRUE)
+      p <- gsub("\u00d7", "x", p, fixed = TRUE)
+      p <- gsub("\u0394", "$\\Delta$", p, fixed = TRUE)
+      p <- gsub("km\u00b2", "km\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("m\u00b2", "m\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("R\u00b2", "R\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("\u00b2", "\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("\u2013", "-", p, fixed = TRUE)
+      p <- gsub("\u2014", " - ", p, fixed = TRUE)
+      p <- gsub("---", " - ", p, fixed = TRUE)
+      p <- gsub("--", "-", p, fixed = TRUE)
+      p <- gsub("(?<!\\\\)&", "\\\\&", p, perl = TRUE)
+      p <- gsub("(?<!\\\\)%", "\\\\%", p, perl = TRUE)
+      p <- gsub("(?<!\\\\)_", "\\\\_", p, perl = TRUE)
+      if (isTRUE(arg1_in_table)) {
+        p <- gsub("\\_", "\\_\\allowbreak{}", p, fixed = TRUE)
+        p <- gsub("/", "/\\allowbreak{}", p, fixed = TRUE)
+        # Keep thousands-separated numbers and BC/AD dates on a single line inside table cells
+        p <- gsub("(?<=\\b[1-9][0-9]{0,2}) (?=[0-9]{3}\\b)", ".", p, perl = TRUE)
+        p <- gsub("(?<=\\.[0-9]{3}) (?=[0-9]{3}\\b)", ".", p, perl = TRUE)
+        p <- gsub("(?<=\\b[1-9][0-9]{0,2}) (?=[0-9]{3}\\b)", ".", p, perl = TRUE)
+        p <- gsub("(?<=\\.[0-9]{3}) (?=[0-9]{3}\\b)", ".", p, perl = TRUE)
+        p <- gsub("([0-9])\\s*(BC|AD)\\b", "\\1\\2", p, perl = TRUE)
+        # Prevent line breaks immediately after a leading negative sign (e.g. -10000)
+        p <- gsub("(^|\\s|\\()-([0-9])", "\\1\\\\mbox{-}\\2", p, perl = TRUE)
+      }
+      out_parts[i] <- p
+    }
+  }
+  return(paste(out_parts, collapse = ""))
+}
+
+sanitize_prose_unicode_for_latex <- function (arg0_line) {
+  line_str <- as.character(arg0_line)
+  if (length(line_str) == 0 || is.na(line_str) || !nzchar(line_str)) return(line_str)
+  parts <- strsplit(line_str, "(?<=\\$)|(?=\\$)", perl = TRUE)[[1]]
+  in_math <- FALSE
+  for (i in seq_along(parts)) {
+    p <- parts[i]
+    if (identical(p, "$")) {
+      in_math <- !in_math
+    } else if (in_math) {
+      p <- gsub("\u2192", " \\rightarrow ", p, fixed = TRUE)
+      p <- gsub("\u00d7", " \\times ", p, fixed = TRUE)
+      p <- gsub("\u0394", "\\Delta ", p, fixed = TRUE)
+      p <- gsub("\u2248", " \\approx ", p, fixed = TRUE)
+      p <- gsub("\u2013", "-", p, fixed = TRUE)
+      p <- gsub("\u2014", "-", p, fixed = TRUE)
+      parts[i] <- p
+    } else {
+      p <- gsub(
+        "\\b(Figures?|Figs?\\.|Tables?|Tabs?\\.|Images?|Definitions?|Sections?|Appendix)(?:\\s+|~)\\\\ref\\{([^}]+)\\}",
+        "\\\\crdxref{\\1}{\\2}",
+        p,
+        perl = TRUE
+      )
+      p <- gsub("\u2192", " to ", p, fixed = TRUE)
+      p <- gsub("\u00d7", "x", p, fixed = TRUE)
+      p <- gsub("\u0394", "$\\Delta$", p, fixed = TRUE)
+      p <- gsub("\u2248", "~", p, fixed = TRUE)
+      p <- gsub("km\u00b2", "km\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("m\u00b2", "m\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("R\u00b2", "R\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("\u00b2", "\\textsuperscript{2}", p, fixed = TRUE)
+      p <- gsub("\u2013", "-", p, fixed = TRUE)
+      p <- gsub("\u2014", " - ", p, fixed = TRUE)
+      p <- gsub("---", " - ", p, fixed = TRUE)
+      p <- gsub("--", "-", p, fixed = TRUE)
+      parts[i] <- p
+    }
+  }
+  return(paste(parts, collapse = ""))
+}
+
+orig_render_figure_template <- render_figure_template
+render_figure_template <- function (arg0_file_path, arg1_options = NULL) {
+  options <- if (!is.null(arg1_options)) arg1_options else list()
+  options$placement <- "!htbp"
+  if (is.null(options$max_height) || identical(options$max_height, "none")) {
+    options$max_height <- "0.42\\textheight"
+  }
+  return(orig_render_figure_template(arg0_file_path, options))
+}
+```
+
+```{r load-stadester-json, include=FALSE}
+GAZETTEER_JSON_FILE <- "tsardom_of_russia_settlements.json"
+gaz_map <- jsonlite::fromJSON(GAZETTEER_JSON_FILE, simplifyVector = FALSE)
+settlements_list <- unname(Map(function(e, k) {
+  if (is.null(e$key)) e$key <- k
+  e
+}, gaz_map, names(gaz_map)))
+
+first_year_num <- function (arg0_s) {
+  yrs <- as.numeric(names(arg0_s$population))
+  if (length(yrs) == 0) return(99999)
+  return(min(yrs))
+}
+last_year_num <- function (arg0_s) {
+  yrs <- as.numeric(names(arg0_s$population))
+  if (length(yrs) == 0) return(-99999)
+  return(max(yrs))
+}
+
+ord_idx <- order(
+  vapply(settlements_list, first_year_num, numeric(1)),
+  vapply(settlements_list, function (s) as.character(s$name), character(1))
+)
+settlements_list <- settlements_list[ord_idx]
+
+hyphenate_tsardom_words <- function (arg0_str) {
+  s <- as.character(arg0_str)
+  s <- gsub("Mikhaylovskiy", "Mikhaylov-skiy", s, fixed = TRUE)
+  s <- gsub("Starocherkasskaya", "Starocher-kasskaya", s, fixed = TRUE)
+  s <- gsub("Starocherkassk", "Starocher-kassk", s, fixed = TRUE)
+  s <- gsub("Verkhnevilyuyskiy", "Verkhne-vilyuyskiy", s, fixed = TRUE)
+  s <- gsub("Nizhnekamchatsk", "Nizhne-kamchatsk", s, fixed = TRUE)
+  s
+}
+
+fmt_other_names <- function (arg0_s) {
+  onames <- unlist(arg0_s$other_names)
+  if (length(onames) == 0) return("-")
+  clean_vec <- unique(gsub("`", "'", as.character(onames), fixed = TRUE))
+  clean_vec <- clean_vec[nzchar(clean_vec) & tolower(clean_vec) != tolower(arg0_s$name)]
+  if (length(clean_vec) == 0) clean_vec <- unique(gsub("`", "'", as.character(onames), fixed = TRUE))
+  return(hyphenate_tsardom_words(paste(head(clean_vec, 2L), collapse = "; ")))
+}
+
+fmt_year_lbl <- function (arg0_y) {
+  y <- as.numeric(arg0_y)
+  if (y < 0) return(paste0(abs(round(y)), "BC"))
+  return(paste0(round(y), "AD"))
+}
+
+fmt_span <- function (arg0_s) {
+  y1 <- first_year_num(arg0_s)
+  y2 <- last_year_num(arg0_s)
+  if (y1 == y2) return(fmt_year_lbl(y1))
+  if (y1 < 0 && y2 < 0) return(paste0(abs(y1), "-", abs(y2), "BC"))
+  if (y1 > 0 && y2 > 0) return(paste0(y1, "-", y2, "AD"))
+  return(paste0(fmt_year_lbl(y1), " - ", fmt_year_lbl(y2)))
+}
+
+fmt_num_eu <- function (arg0_val) {
+  if (is.null(arg0_val) || is.na(arg0_val)) return("-")
+  v <- as.numeric(arg0_val)
+  if (v >= 1000000) {
+    s <- formatC(v / 1000000.0, format = "f", digits = 2L, big.mark = ".", decimal.mark = ",")
+    s <- sub("(,[0-9]*?[1-9])0+$", "\\1", s, perl = TRUE)
+    s <- sub(",0+$", "", s, perl = TRUE)
+    return(paste0(s, "M"))
+  }
+  if (v >= 1000) {
+    s <- formatC(v / 1000.0, format = "f", digits = 1L, big.mark = ".", decimal.mark = ",")
+    s <- sub("(,[0-9]*?[1-9])0+$", "\\1", s, perl = TRUE)
+    s <- sub(",0+$", "", s, perl = TRUE)
+    return(paste0(s, "k"))
+  }
+  return(as.character(round(v)))
+}
+
+fmt_coord_pair <- function (arg0_coords) {
+  lat <- as.numeric(arg0_coords[[1]])
+  lon <- as.numeric(arg0_coords[[2]])
+  lat_s <- paste0(gsub("\\.", ",", sprintf("%.2f", abs(lat))), if (lat >= 0) "°N" else "°S")
+  lon_s <- paste0(gsub("\\.", ",", sprintf("%.2f", abs(lon))), if (lon >= 0) "°E" else "°W")
+  return(paste0(lat_s, ", ", lon_s))
+}
+
+fmt_pop_series <- function (arg0_s, arg1_ymin = -99999, arg2_ymax = 99999) {
+  pop_map <- arg0_s$population
+  yrs <- as.numeric(names(pop_map))
+  vals <- as.numeric(unlist(pop_map))
+  keep <- which(yrs >= arg1_ymin & yrs <= arg2_ymax)
+  if (length(keep) == 0) return("-")
+  parts <- vapply(keep, function (idx) {
+    paste0(fmt_year_lbl(yrs[idx]), ": ", fmt_num_eu(vals[idx]))
+  }, character(1))
+  return(paste(parts, collapse = "; "))
+}
+
+get_pop_window_val <- function (arg0_s, arg1_ymin, arg2_ymax) {
+  pop_map <- arg0_s$population
+  yrs <- as.numeric(names(pop_map))
+  vals <- as.numeric(unlist(pop_map))
+  keep <- which(yrs >= arg1_ymin & yrs <= arg2_ymax)
+  if (length(keep) == 0) return("-")
+  idx <- keep[which.max(yrs[keep])]
+  return(fmt_num_eu(vals[idx]))
+}
+```
+
+
+# Abstract
+
+This gazetteer compiles the population histories of `r length(settlements_list)` towns, fortresses and frontier outposts across the 38 historical regions of Eastern Europe and Siberia from 1400AD to the Treaty of Nystad in 1721AD. Spanning Hanseatic ports on the Baltic, Magdeburg-law market towns in Lithuania, Belarus and Ukraine, Muscovite stone citadels, timber forts along the Oka, Belgorod and Simbirsk defence lines, Ural salt and ironworks towns and Siberian river *ostrogi*, the tables trace how war and frontier settlement reshaped urban life over three centuries. While mid-seventeenth-century wars and early eighteenth-century plague cut back the older towns of Lithuania, Belarus, Right-Bank Ukraine and the Baltic coast, new garrison and trading towns grew rapidly across Left-Bank and Sloboda Ukraine, the southern Russian black earth, the Middle Volga, the Urals and Siberia, culminating in the rise of Saint Petersburg after 1703AD.
+
+# Methodology
+
+This gazetteer traces the population history of `r length(settlements_list)` towns, fortresses and frontier outposts across the 38 historical regions of Eastern Europe and Siberia between 1400AD and 1721AD: 1.965 in Russia and Siberia (Regions 18-38), 1.184 in Ukraine and Crimea (Regions 9-17), 287 in Belarus (Regions 5-8) and 258 across the Baltic provinces, Lithuania and Old Finland (Regions 1-4) [@Vodarsky1973; @Vodarsky1977; @Kabuzan1963; @Palli1996; @Dunsdorfs1962; @Kiaupa2000; @KarpachevKozlovsky1972; @Yakovenko2006; @Dolgikh1960]. These settlements span Hanseatic ports on the Baltic, Magdeburg-law market towns (*miasteczka*) in Lithuania, Belarus and Ukraine, Swedish border castles in Karelia, Cossack regimental capitals, timber and stone strongholds along the Oka, Belgorod and Simbirsk defence lines, Ural salt and ironworks towns and Siberian river *ostrogi* [@Tikhomirov1962; @Bernotas2013; @Sharukho2010; @Rezun1989; @Zhigalov2024].
+
+Town populations across the benchmark dates are drawn from Baltic ploughland audits (*Hakenrevisionen*) and burgher rolls, the 1528AD Lithuanian muster (*Popis*) and hearth-tax (*podymne*) registers, Muscovite land books (*pistsovye knigi*), the 1646AD and 1678AD household censuses (*perepisnye knigi*), Peter the Great's First Soul Revision (1719-1721AD, *revizskie skazki*), Left-Bank Ukrainian census books (1666AD) and Cossack regimental rolls, Ottoman tax registers (*tahrir defterleri*) for Crimea and Kefe and Siberian fur-tribute (*yasak*) and inspection (*dozornye*) books [@Shapiro1974; @Morzy1965; @Vasiliauskas2012; @Saloheimo1976; @Irtenina2022; @Ozturk2019; @Pokrovsky1984]. Dates before a town was founded or after it was abandoned are marked with a hyphen (-).
+
+```{r tab-region-summary, echo=FALSE}
+reg_ids <- c("livonia_estland_narva_dorpat", "courland_semigallia_and_inflanty", "gdl_vilnius_trakai_and_samogitia", "vyborg_kexholm_old_finland", "gdl_polotsk_vitebsk_dvina", "gdl_vilna_grodno_novogrudok", "gdl_minsk_orsha_mogilev", "gdl_brest_pinsk_turov_polesia", "crown_galicia_belz_carpathian_rus", "crown_volhynia_voivodeship", "crown_podolia_and_bratslav", "hetmanate_right_bank_kyiv_regiments", "hetmanate_left_bank_north_chernihiv", "hetmanate_left_bank_south_poltava", "sloboda_ukraine_regiments", "zaporozhian_sich_and_wild_fields", "crimean_khanate_and_ottoman_kefe", "muscovy_zamoskovny_moscow_core", "muscovy_novgorod_pskov_pyatiny", "muscovy_karelia_ingria_st_petersburg", "muscovy_smolensk_and_seversk", "muscovy_pomorye_dvina_pechora", "muscovy_oka_ryazan_tula_abatis", "muscovy_belgorod_voronezh_razryads", "muscovy_kazan_middle_volga_cherta", "muscovy_vyatka_perm_stroganov_urals", "muscovy_bashkir_darugas_and_yaik", "steppe_lower_volga_astrakhan_kalmyks", "steppe_don_cossack_host_and_azov", "caucasus_circassia_kabarda_vainakh_dagestan", "siberia_pomor_mangazeya_arctic_route", "siberia_tobolsk_irtysh_ob_water_highway", "siberia_southern_tara_tomsk_kuznetsk_line", "siberia_nomadic_baraba_altai_sayan_steppe", "siberia_yeniseysk_angara_ilimsk_portage", "siberia_transbaikal_dauria_nerchinsk", "siberia_lena_yakutsk_alaas_core", "siberia_arctic_kolyma_okhotsk_kamchatka")
+reg_labels <- c("1. Terra Mariana / Swedish Estland & Livland", "2. Courland, Semigallia & Polish Inflanty", "3. GDL Core: Vilnius, Trakai & Samogitia", "4. Vyborg Fief & Kexholm / Old Finland", "5. Polotsk & Vitebsk Voivodeships (GDL)", "6. Grodno & Novogrudok Voivodeships (GDL)", "7. Minsk, Orsha & Mogilev Dnieper (GDL)", "8. Brest-Litovsk & Pinsk-Turov Polesia (GDL)", "9. Ruthenian/Galicia, Belz & Carpathian Rus", "10. Volhynian Voivodeship (Lutsk & Ostroh)", "11. Podolian & Bratslav Voivodeships", "12. Right-Bank Kyiv Regiments (Chyhyryn)", "13. N. Left-Bank Hetmanate (Chernihiv-Nizhyn)", "14. S. Left-Bank Hetmanate (Poltava-Lubny)", "15. Sloboda Ukraine Regiments (Kharkiv-Sumy)", "16. Zaporozhian Sich & Pontic Wild Fields", "17. Crimean Khanate & Ottoman Kefe", "18. Moscow & Zamoskovny Core (Vladimir-Tver)", "19. Novgorod & Pskov Five Pyatiny", "20. Olonets Karelia & Baltic Ingria (St P.)", "21. Smolensk & Seversk Borderlands (Bryansk)", "22. Pomorye, Vologda, Dvina & Pechora North", "23. Ryazan, Tula, Oryol & Great Oka Abatis", "24. Belgorod & Sevsk Razryads (Voronezh-Kursk)", "25. Kazan, Nizhny Novgorod & Simbirsk Line", "26. Vyatka, Great Perm & Stroganov Urals", "27. Bashkir Four Darugas (Ufa) & Yaik Frontier", "28. Lower Volga, Astrakhan & Kalmyk Steppe", "29. Don Cossack Host (Cherkassk) & Azov", "30. North Caucasus (Circassia, Kabarda, Dagestan)", "31. Pomor-Mangazeya Maritime & Taz Portage", "32. Tobolsk-Irtysh-Middle Ob Portage Highway", "33. S. Tobol-Tara-Tomsk-Kuznetsk Ploughland", "34. Nomadic Baraba-Altai-Minusinsk Steppe", "35. Ket-Yeniseysk-Angara-Ilimsk-Irkutsk Spine", "36. Transbaikal Dauria & Upper Amur (Nerchinsk)", "37. Central Lena-Vilyuy-Aldan (Yakutsk Alaas)", "38. NE Arctic & Pacific Yasak (Kolyma-Kamchatka)")
+reg_map <- setNames(reg_labels, reg_ids)
+reg_num_map <- setNames(paste0("Reg. ", seq_along(reg_ids)), reg_ids)
+settlement_reg_lookup <- c("Riga-Latvia" = "livonia_estland_narva_dorpat", "Reval-Estonia" = "livonia_estland_narva_dorpat", "Dorpat-Estonia" = "livonia_estland_narva_dorpat", "Narva-Estonia" = "livonia_estland_narva_dorpat", "Pernau-Estonia" = "livonia_estland_narva_dorpat", "Arensburg-Estonia" = "livonia_estland_narva_dorpat", "Wenden-Latvia" = "livonia_estland_narva_dorpat", "Mitau-Latvia" = "courland_semigallia_and_inflanty", "Libau-Latvia" = "courland_semigallia_and_inflanty", "Windau-Latvia" = "courland_semigallia_and_inflanty", "Goldingen-Latvia" = "courland_semigallia_and_inflanty", "Bauske-Latvia" = "courland_semigallia_and_inflanty", "Dunaburg-Latvia" = "courland_semigallia_and_inflanty", "Rezhitsa-Latvia" = "courland_semigallia_and_inflanty", "Ludza-Latvia" = "courland_semigallia_and_inflanty", "Vilnius-Lithuania" = "gdl_vilnius_trakai_and_samogitia", "Trakai-Lithuania" = "gdl_vilnius_trakai_and_samogitia", "Kaunas-Lithuania" = "gdl_vilnius_trakai_and_samogitia", "Kedainiai-Lithuania" = "gdl_vilnius_trakai_and_samogitia", "Siauliai-Lithuania" = "gdl_vilnius_trakai_and_samogitia", "Raseiniai-Lithuania" = "gdl_vilnius_trakai_and_samogitia", "Telsiai-Lithuania" = "gdl_vilnius_trakai_and_samogitia", "Vyborg-Russia" = "vyborg_kexholm_old_finland", "Kexholm-Russia" = "vyborg_kexholm_old_finland", "Nyslott-Finland" = "vyborg_kexholm_old_finland", "Fredrikshamn-Finland" = "vyborg_kexholm_old_finland", "Villmanstrand-Finland" = "vyborg_kexholm_old_finland", "Drissa-Belarus" = "gdl_polotsk_vitebsk_dvina", "Lepel-Belarus" = "gdl_polotsk_vitebsk_dvina", "Yaitskiy Gorodok-Kazakhstan" = "muscovy_bashkir_darugas_and_yaik", "Menzelinsk-Russia" = "muscovy_bashkir_darugas_and_yaik", "Razdory-Russia" = "steppe_don_cossack_host_and_azov", "Mikhaylovskiy Gorodok-Russia" = "steppe_don_cossack_host_and_azov", "Obdorsk-Russia" = "siberia_pomor_mangazeya_arctic_route", "Vilyuysk-Russia" = "siberia_lena_yakutsk_alaas_core", "Polotsk-Belarus" = "gdl_polotsk_vitebsk_dvina", "Vitebsk-Belarus" = "gdl_polotsk_vitebsk_dvina", "Mogilev-Belarus" = "gdl_minsk_orsha_mogilev", "Minsk-Belarus" = "gdl_minsk_orsha_mogilev", "Brest-Belarus" = "gdl_brest_pinsk_turov_polesia", "Grodno-Belarus" = "gdl_vilna_grodno_novogrudok", "Slutsk-Belarus" = "gdl_minsk_orsha_mogilev", "Pinsk-Belarus" = "gdl_brest_pinsk_turov_polesia", "Novogrudok-Belarus" = "gdl_vilna_grodno_novogrudok", "Orsha-Belarus" = "gdl_minsk_orsha_mogilev", "Mstislavl-Belarus" = "gdl_minsk_orsha_mogilev", "Lida-Belarus" = "gdl_vilna_grodno_novogrudok", "Nesvizh-Belarus" = "gdl_minsk_orsha_mogilev", "Slonim-Belarus" = "gdl_vilna_grodno_novogrudok", "Volkovysk-Belarus" = "gdl_vilna_grodno_novogrudok", "Mozyr-Belarus" = "gdl_brest_pinsk_turov_polesia", "Gomel-Belarus" = "gdl_minsk_orsha_mogilev", "Bobruysk-Belarus" = "gdl_minsk_orsha_mogilev", "Turov-Belarus" = "gdl_brest_pinsk_turov_polesia", "Borisov-Belarus" = "gdl_minsk_orsha_mogilev", "Lviv-Ukraine" = "crown_galicia_belz_carpathian_rus", "Kiev-Ukraine" = "hetmanate_right_bank_kyiv_regiments", "Kamianets-Podilskyi-Ukraine" = "crown_podolia_and_bratslav", "Lutsk-Ukraine" = "crown_volhynia_voivodeship", "Ostroh-Ukraine" = "crown_volhynia_voivodeship", "Volodymyr-Ukraine" = "crown_volhynia_voivodeship", "Kremenets-Ukraine" = "crown_galicia_belz_carpathian_rus", "Dubno-Ukraine" = "crown_volhynia_voivodeship", "Zhovkva-Ukraine" = "crown_galicia_belz_carpathian_rus", "Brody-Ukraine" = "crown_galicia_belz_carpathian_rus", "Drohobych-Ukraine" = "crown_galicia_belz_carpathian_rus", "Halych-Ukraine" = "crown_galicia_belz_carpathian_rus", "Ternopil-Ukraine" = "crown_galicia_belz_carpathian_rus", "Bratslav-Ukraine" = "crown_podolia_and_bratslav", "Vinnytsia-Ukraine" = "crown_podolia_and_bratslav", "Bar-Ukraine" = "crown_podolia_and_bratslav", "Medzhybizh-Ukraine" = "crown_podolia_and_bratslav", "Bila Tserkva-Ukraine" = "hetmanate_right_bank_kyiv_regiments", "Chyhyryn-Ukraine" = "hetmanate_right_bank_kyiv_regiments", "Korsun-Ukraine" = "hetmanate_right_bank_kyiv_regiments", "Uman-Ukraine" = "hetmanate_right_bank_kyiv_regiments", "Chernihiv-Ukraine" = "hetmanate_left_bank_north_chernihiv", "Nizhyn-Ukraine" = "hetmanate_left_bank_north_chernihiv", "Baturyn-Ukraine" = "hetmanate_left_bank_north_chernihiv", "Hlukhiv-Ukraine" = "hetmanate_left_bank_north_chernihiv", "Starodub-Ukraine" = "hetmanate_left_bank_north_chernihiv", "Pereyaslav-Ukraine" = "hetmanate_left_bank_south_poltava", "Poltava-Ukraine" = "hetmanate_left_bank_south_poltava", "Lubny-Ukraine" = "hetmanate_left_bank_south_poltava", "Pryluky-Ukraine" = "hetmanate_left_bank_south_poltava", "Myrhorod-Ukraine" = "hetmanate_left_bank_south_poltava", "Hadiach-Ukraine" = "hetmanate_left_bank_south_poltava", "Putyvl-Ukraine" = "hetmanate_left_bank_north_chernihiv", "Kharkiv-Ukraine" = "sloboda_ukraine_regiments", "Sumy-Ukraine" = "sloboda_ukraine_regiments", "Okhtyrka-Ukraine" = "sloboda_ukraine_regiments", "Izium-Ukraine" = "sloboda_ukraine_regiments", "Bakhmut-Ukraine" = "zaporozhian_sich_and_wild_fields", "Zaporozhian Sich-Ukraine" = "zaporozhian_sich_and_wild_fields", "Kodak-Ukraine" = "zaporozhian_sich_and_wild_fields", "Bakhchisaray-Ukraine" = "crimean_khanate_and_ottoman_kefe", "Kaffa-Ukraine" = "crimean_khanate_and_ottoman_kefe", "Karasubazar-Ukraine" = "crimean_khanate_and_ottoman_kefe", "Gozleve-Ukraine" = "crimean_khanate_and_ottoman_kefe", "Ochakiv-Ukraine" = "zaporozhian_sich_and_wild_fields", "Moscow-Russia" = "muscovy_zamoskovny_moscow_core", "Saint Petersburg-Russia" = "muscovy_karelia_ingria_st_petersburg", "Kronstadt-Russia" = "muscovy_karelia_ingria_st_petersburg", "Veliky Novgorod-Russia" = "muscovy_novgorod_pskov_pyatiny", "Pskov-Russia" = "muscovy_novgorod_pskov_pyatiny", "Smolensk-Russia" = "muscovy_smolensk_and_seversk", "Yaroslavl-Russia" = "muscovy_zamoskovny_moscow_core", "Vologda-Russia" = "muscovy_pomorye_dvina_pechora", "Arkhangelsk-Russia" = "muscovy_pomorye_dvina_pechora", "Kholmogory-Russia" = "muscovy_pomorye_dvina_pechora", "Veliky Ustyug-Russia" = "muscovy_pomorye_dvina_pechora", "Solvychegodsk-Russia" = "muscovy_pomorye_dvina_pechora", "Kargopol-Russia" = "muscovy_pomorye_dvina_pechora", "Tver-Russia" = "muscovy_zamoskovny_moscow_core", "Kostroma-Russia" = "muscovy_zamoskovny_moscow_core", "Vladimir-Russia" = "muscovy_zamoskovny_moscow_core", "Suzdal-Russia" = "muscovy_zamoskovny_moscow_core", "Rostov Veliky-Russia" = "muscovy_zamoskovny_moscow_core", "Pereslavl-Zalessky-Russia" = "muscovy_zamoskovny_moscow_core", "Uglich-Russia" = "muscovy_zamoskovny_moscow_core", "Kolomna-Russia" = "muscovy_oka_ryazan_tula_abatis", "Serpukhov-Russia" = "muscovy_zamoskovny_moscow_core", "Kaluga-Russia" = "muscovy_zamoskovny_moscow_core", "Mozhaysk-Russia" = "muscovy_zamoskovny_moscow_core", "Vyazma-Russia" = "muscovy_smolensk_and_seversk", "Rzhev-Russia" = "muscovy_zamoskovny_moscow_core", "Torzhok-Russia" = "muscovy_zamoskovny_moscow_core", "Staraya Russa-Russia" = "muscovy_novgorod_pskov_pyatiny", "Tikhvin-Russia" = "muscovy_novgorod_pskov_pyatiny", "Olonets-Russia" = "muscovy_karelia_ingria_st_petersburg", "Kola-Russia" = "muscovy_pomorye_dvina_pechora", "Pustozersk-Russia" = "muscovy_pomorye_dvina_pechora", "Bryansk-Russia" = "muscovy_smolensk_and_seversk", "Murom-Russia" = "muscovy_zamoskovny_moscow_core", "Nizhny Novgorod-Russia" = "muscovy_kazan_middle_volga_cherta", "Kazan-Russia" = "muscovy_kazan_middle_volga_cherta", "Ryazan-Russia" = "muscovy_oka_ryazan_tula_abatis", "Tula-Russia" = "muscovy_oka_ryazan_tula_abatis", "Orel-Russia" = "muscovy_oka_ryazan_tula_abatis", "Kursk-Russia" = "muscovy_belgorod_voronezh_razryads", "Belgorod-Russia" = "muscovy_belgorod_voronezh_razryads", "Voronezh-Russia" = "muscovy_belgorod_voronezh_razryads", "Yelets-Russia" = "muscovy_oka_ryazan_tula_abatis", "Tambov-Russia" = "muscovy_belgorod_voronezh_razryads", "Kozlov-Russia" = "muscovy_belgorod_voronezh_razryads", "Ostrogozhsk-Russia" = "sloboda_ukraine_regiments", "Valuyki-Russia" = "sloboda_ukraine_regiments", "Stary Oskol-Russia" = "muscovy_belgorod_voronezh_razryads", "Lipetsk-Russia" = "muscovy_belgorod_voronezh_razryads", "Kasimov-Russia" = "muscovy_kazan_middle_volga_cherta", "Temnikov-Russia" = "muscovy_kazan_middle_volga_cherta", "Arzamas-Russia" = "muscovy_kazan_middle_volga_cherta", "Saransk-Russia" = "muscovy_kazan_middle_volga_cherta", "Penza-Russia" = "muscovy_kazan_middle_volga_cherta", "Simbirsk-Russia" = "muscovy_kazan_middle_volga_cherta", "Samara-Russia" = "muscovy_kazan_middle_volga_cherta", "Syzran-Russia" = "muscovy_kazan_middle_volga_cherta", "Cheboksary-Russia" = "muscovy_kazan_middle_volga_cherta", "Sviyazhsk-Russia" = "muscovy_kazan_middle_volga_cherta", "Vyatka-Russia" = "muscovy_vyatka_perm_stroganov_urals", "Cherdyn-Russia" = "muscovy_vyatka_perm_stroganov_urals", "Solikamsk-Russia" = "muscovy_vyatka_perm_stroganov_urals", "Kungur-Russia" = "muscovy_vyatka_perm_stroganov_urals", "Ufa-Russia" = "muscovy_bashkir_darugas_and_yaik", "Nevyansk-Russia" = "muscovy_vyatka_perm_stroganov_urals", "Astrakhan-Russia" = "steppe_lower_volga_astrakhan_kalmyks", "Saratov-Russia" = "steppe_lower_volga_astrakhan_kalmyks", "Tsaritsyn-Russia" = "steppe_lower_volga_astrakhan_kalmyks", "Cherkassk-Russia" = "steppe_don_cossack_host_and_azov", "Azov-Russia" = "steppe_don_cossack_host_and_azov", "Taganrog-Russia" = "steppe_don_cossack_host_and_azov", "Derbent-Russia" = "caucasus_circassia_kabarda_vainakh_dagestan", "Tarki-Russia" = "caucasus_circassia_kabarda_vainakh_dagestan", "Terki-Russia" = "caucasus_circassia_kabarda_vainakh_dagestan", "Kumukh-Russia" = "caucasus_circassia_kabarda_vainakh_dagestan", "Endirey-Russia" = "caucasus_circassia_kabarda_vainakh_dagestan", "Tobolsk-Russia" = "siberia_tobolsk_irtysh_ob_water_highway", "Tyumen-Russia" = "siberia_tobolsk_irtysh_ob_water_highway", "Verkhoturye-Russia" = "siberia_tobolsk_irtysh_ob_water_highway", "Turinsk-Russia" = "siberia_tobolsk_irtysh_ob_water_highway", "Pelym-Russia" = "siberia_tobolsk_irtysh_ob_water_highway", "Berezov-Russia" = "siberia_tobolsk_irtysh_ob_water_highway", "Surgut-Russia" = "siberia_tobolsk_irtysh_ob_water_highway", "Mangazeya-Russia" = "siberia_pomor_mangazeya_arctic_route", "Tara-Russia" = "siberia_southern_tara_tomsk_kuznetsk_line", "Tomsk-Russia" = "siberia_southern_tara_tomsk_kuznetsk_line", "Kuznetsk-Russia" = "siberia_southern_tara_tomsk_kuznetsk_line", "Yeniseysk-Russia" = "siberia_yeniseysk_angara_ilimsk_portage", "Krasnoyarsk-Russia" = "siberia_yeniseysk_angara_ilimsk_portage", "Omsk-Russia" = "siberia_southern_tara_tomsk_kuznetsk_line", "Ilimsk-Russia" = "siberia_yeniseysk_angara_ilimsk_portage", "Irkutsk-Russia" = "siberia_yeniseysk_angara_ilimsk_portage", "Selenginsk-Russia" = "siberia_transbaikal_dauria_nerchinsk", "Udinsk-Russia" = "siberia_transbaikal_dauria_nerchinsk", "Nerchinsk-Russia" = "siberia_transbaikal_dauria_nerchinsk", "Albazin-Russia" = "siberia_transbaikal_dauria_nerchinsk", "Yakutsk-Russia" = "siberia_lena_yakutsk_alaas_core", "Okhotsk-Russia" = "siberia_arctic_kolyma_okhotsk_kamchatka", "Anadyrsk-Russia" = "siberia_arctic_kolyma_okhotsk_kamchatka", "Nizhnekamchatsk-Russia" = "siberia_arctic_kolyma_okhotsk_kamchatka", "Abakan-Russia" = "siberia_nomadic_baraba_altai_sayan_steppe", "Biysk-Russia" = "siberia_nomadic_baraba_altai_sayan_steppe", "Birsk-Russia" = "muscovy_bashkir_darugas_and_yaik", "Turukhansk-Russia" = "siberia_pomor_mangazeya_arctic_route", "Olekminsk-Russia" = "siberia_lena_yakutsk_alaas_core")
+
+get_tsardom_rid <- function (arg0_s) {
+  if (!is.null(arg0_s$region_id) && nzchar(as.character(arg0_s$region_id))) {
+    return(as.character(arg0_s$region_id))
+  }
+  k <- as.character(arg0_s$key)
+  if (length(k) == 1L && nzchar(k) && k %in% names(settlement_reg_lookup)) {
+    return(as.character(settlement_reg_lookup[[k]]))
+  }
+  return(NA_character_)
+}
+
+sum_rows <- lapply(seq_along(reg_ids), function (i) {
+  rid <- reg_ids[i]
+  sub_s <- Filter(function (s) identical(get_tsardom_rid(s), rid), settlements_list)
+  n_s <- length(sub_s)
+  sum_yr <- function (yr) {
+    sum(vapply(sub_s, function (s) {
+      v <- s$population[[yr]]
+      if (is.null(v)) 0 else as.numeric(v)
+    }, numeric(1)))
+  }
+  data.frame(
+    Region = reg_labels[i],
+    Count = as.character(n_s),
+    Pop1400 = fmt_num_eu(sum_yr("1400")),
+    Pop1550 = fmt_num_eu(sum_yr("1550")),
+    Pop1648 = fmt_num_eu(sum_yr("1648")),
+    Pop1678 = fmt_num_eu(sum_yr("1678")),
+    Pop1720 = fmt_num_eu(sum_yr("1720")),
+    stringsAsFactors = FALSE
+  )
+})
+df_sum <- do.call(rbind, sum_rows)
+
+tot_yr <- function (yr) {
+  sum(vapply(settlements_list, function (s) if (is.null(s$population[[yr]])) 0 else as.numeric(s$population[[yr]]), numeric(1)))
+}
+df_sum <- rbind(
+  df_sum,
+  data.frame(
+    Region = "Total Gazetteer (All 38 Regions)",
+    Count = as.character(length(settlements_list)),
+    Pop1400 = fmt_num_eu(tot_yr("1400")),
+    Pop1550 = fmt_num_eu(tot_yr("1550")),
+    Pop1648 = fmt_num_eu(tot_yr("1648")),
+    Pop1678 = fmt_num_eu(tot_yr("1678")),
+    Pop1720 = fmt_num_eu(tot_yr("1720")),
+    stringsAsFactors = FALSE
+  )
+)
+render_table_template(
+  df_sum,
+  list(
+    caption = "Number of catalogued towns and their combined urban population across each of the 38 historical regions at five benchmark dates from 1400AD to 1720AD.",
+    col_names = c("Historical Region", "Count", "1400AD", "1550AD", "1648AD", "1678AD", "1720AD"),
+    label = "tab:gazetteer-summary"
+  )
+)
+```
+
+# Results
+
+```{r tab-benchmark-matrix, echo=FALSE}
+build_matrix_df <- function (arg0_list) {
+  rows <- lapply(arg0_list, function (s) {
+    rid <- get_tsardom_rid(s)
+    rshort <- if (rid %in% names(reg_map)) sub("\\s*\\(.*", "", reg_map[[rid]]) else rid
+    data.frame(
+      Name = hyphenate_tsardom_words(as.character(s$name)),
+      RegionID = rshort,
+      Coords = fmt_coord_pair(s$coords),
+      Y1400 = get_pop_window_val(s, 1400, 1450),
+      Y1500 = get_pop_window_val(s, 1480, 1520),
+      Y1550 = get_pop_window_val(s, 1540, 1585),
+      Y1600 = get_pop_window_val(s, 1595, 1620),
+      Y1648 = get_pop_window_val(s, 1640, 1670),
+      Y1678 = get_pop_window_val(s, 1675, 1690),
+      Y1720 = get_pop_window_val(s, 1700, 1721),
+      stringsAsFactors = FALSE
+    )
+  })
+  do.call(rbind, rows)
+}
+
+df_mat <- build_matrix_df(settlements_list)
+render_table_template(
+  df_mat,
+  list(
+    caption = paste0("Population estimates for all ", length(settlements_list), " catalogued towns, fortresses and Siberian outposts across seven benchmark windows from 1400AD to 1720AD, with hyphens marking dates prior to foundation."),
+    col_names = c("Settlement", "Region", "Coords", "1400-1450AD", "1500AD", "1550-1580AD", "1600-1615AD", "1648-1667AD", "1678AD", "1700-1720AD"),
+    label = "tab:benchmark-matrix"
+  )
+)
+```
+
+# Appendix
+
+## Settlement Directory
+
+```{r tab-full-directory, echo=FALSE}
+dir_rows <- lapply(settlements_list, function (s) {
+  rid <- get_tsardom_rid(s)
+  rclean <- if (rid %in% names(reg_map)) sub("\\s*\\(.*", "", reg_map[[rid]]) else rid
+  data.frame(
+    Name = hyphenate_tsardom_words(as.character(s$name)),
+    AltNames = fmt_other_names(s),
+    Region = rclean,
+    Coords = fmt_coord_pair(s$coords),
+    Span = fmt_span(s),
+    Series = fmt_pop_series(s, 1400, 1721),
+    stringsAsFactors = FALSE
+  )
+})
+df_dir <- do.call(rbind, dir_rows)
+render_table_template(
+  df_dir,
+  list(
+    caption = paste0("Complete directory of all ", length(settlements_list), " catalogued settlements from 1400AD to 1720AD, listing historical and local names, regional assignments, geographic coordinates and dated population estimates."),
+    col_names = c("Settlement", "Historical & Alternative Names", "Region", "Coords", "Active Span", "Population Series (Year: Population)"),
+    label = "tab:full-directory"
+  )
+)
+```
+
+# Sources

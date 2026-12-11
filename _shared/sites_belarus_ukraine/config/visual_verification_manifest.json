@@ -1,0 +1,23 @@
+{
+  "domain": "sites_belarus_ukraine",
+  "verified_by": "visual_auditor_agent",
+  "verified_at_utc": "2026-12-05T10:22:39Z",
+  "inspected_sheets": [
+    {
+      "file": "kriged_periods_overview.png",
+      "inspected_via_read_file": true,
+      "river_coastal_alignment_verified": true,
+      "zero_isotropic_voronoi_blobs": true,
+      "zero_modern_border_cliffs": true,
+      "cartographic_notes": "4-panel mid-period audit (unclipped): (A) dense uniform grid of 595 observation catchments spanning all of Belarus and Ukraine (22.5E-40E, 45N-56N) aligned with Dnieper, Pripyat, Dniester, and Southern Bug rivers; (B) 07_classical_antiquity_e6.png shows smooth fluvial-topographic kriged gradients and Carpathian contrast with zero Voronoi blobs; (C) popc_1000.png renders crisp 5-arcminute corridors along Dnieper, Dniester, Desna, and Crimean coast, continuous across the Belarus-Ukraine border (~51.5N); (D) gradient sharpness stays smooth across the interior plains with sharp natural transitions only at domain boundaries and Carpathians."
+    },
+    {
+      "file": "population_benchmarks_overview.png",
+      "inspected_via_read_file": true,
+      "river_coastal_alignment_verified": true,
+      "zero_isotropic_voronoi_blobs": true,
+      "zero_modern_border_cliffs": true,
+      "cartographic_notes": "4-panel late-period benchmark audit (unclipped): (A) 595 evenly distributed observation catchments across Belarus and Ukraine; (B) 11_modern_e18.png displays crisp 5-arcminute spatial structure across eastern Ukraine, Dnieper basin, and Polesie with zero diamond anisotropy (max_anisotropy 1.1749); (C) popc_900.png exhibits detailed fluvial population density along Dnieper, Pripyat, Southern Bug, and Dniester without Kyiv/Minsk megacity halos or Belarus-Ukraine ISO3 discontinuities; (D) gradient sharpness (min_dx_mean 0.1578, min_hp15_mean 0.2303) confirms crisp relief with zero internal border cliffs."
+    }
+  ]
+}

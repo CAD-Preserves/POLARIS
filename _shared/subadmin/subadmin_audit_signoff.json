@@ -1,0 +1,561 @@
+{
+  "aligned_plates": [
+    {
+      "coast_chamfer_median_px": 0,
+      "edge_f1_3px": 0.9056,
+      "land_water_iou": 0.9236,
+      "max_jacobian_anisotropy": 1.5826,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/overlay_checks/calib_kievan_rus_1015.png",
+      "partition_count": 2,
+      "partition_mode": "grid_2x1",
+      "plate_id": "kievan_rus_1015",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/kievan_rus_1015_report.json",
+      "rms_px": 0.168,
+      "verified_at": "2026-12-03T01:44:05.651Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\kievan_rus_1015_report.json.water_params.json",
+      "worst_tile_median_px": 2.236,
+      "worst_tile_recall_3px": 0.8616
+    },
+    {
+      "coast_chamfer_median_px": 1,
+      "edge_f1_3px": 0.767,
+      "land_water_iou": 1,
+      "max_jacobian_anisotropy": 1.1466,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/calib_volga_bulgaria_1000.png",
+      "partition_count": 0,
+      "partition_mode": "single",
+      "plate_id": "volga_bulgaria_1000",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/volga_bulgaria_1000_report.json",
+      "rms_px": 0.093,
+      "verified_at": "2026-12-03T01:44:05.903Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\volga_bulgaria_1000_report.json.water_params.json",
+      "worst_tile_median_px": 2.828,
+      "worst_tile_recall_3px": 0.5351
+    },
+    {
+      "coast_chamfer_median_px": 1,
+      "edge_f1_3px": 0.8448,
+      "land_water_iou": 0.9903,
+      "max_jacobian_anisotropy": 1.2268,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/calib_russia_1708.png",
+      "partition_count": 0,
+      "partition_mode": "single",
+      "plate_id": "russia_1708",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/russia_1708_report.json",
+      "rms_px": 2.282,
+      "verified_at": "2026-12-03T01:44:06.161Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\russia_1708_report.json.water_params.json",
+      "worst_tile_median_px": 2,
+      "worst_tile_recall_3px": 0.7037
+    },
+    {
+      "coast_chamfer_median_px": 0,
+      "edge_f1_3px": 0.9763,
+      "land_water_iou": 0.9966,
+      "max_jacobian_anisotropy": 1.093,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/overlay_checks/calib_ukraine_1929_1930.png",
+      "partition_count": 0,
+      "partition_mode": "single",
+      "plate_id": "ukraine_1929_1930",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/ukraine_1929_1930_report.json",
+      "rms_px": 0.895,
+      "verified_at": "2026-12-03T01:44:06.436Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\ukraine_1929_1930_report.json.water_params.json",
+      "worst_tile_median_px": 0,
+      "worst_tile_recall_3px": 1
+    },
+    {
+      "coast_chamfer_median_px": 1,
+      "edge_f1_3px": 0.898,
+      "land_water_iou": 1,
+      "max_jacobian_anisotropy": 1.1487,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/calib_belarus_1926.png",
+      "partition_count": 0,
+      "partition_mode": "single",
+      "plate_id": "belarus_1926",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/belarus_1926_report.json",
+      "rms_px": 0.425,
+      "verified_at": "2026-12-03T01:44:06.699Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\belarus_1926_report.json.water_params.json",
+      "worst_tile_median_px": 1.414,
+      "worst_tile_recall_3px": 0.8
+    },
+    {
+      "coast_chamfer_median_px": 1,
+      "edge_f1_3px": 0.8182,
+      "land_water_iou": 0.8944,
+      "max_jacobian_anisotropy": 1.5558,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/europe_ussr_1930_overlay.png",
+      "partition_count": 0,
+      "partition_mode": "single",
+      "plate_id": "europe_ussr_1930",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/europe_ussr_1930_report.json",
+      "rms_px": 1.932,
+      "verified_at": "2026-12-03T01:44:06.943Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\europe_ussr_1930_report.json.water_params.json",
+      "worst_tile_median_px": 2,
+      "worst_tile_recall_3px": 0.5312
+    },
+    {
+      "coast_chamfer_median_px": 0,
+      "edge_f1_3px": 0.8515,
+      "land_water_iou": 1,
+      "max_jacobian_anisotropy": 1.1482,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/calib_belarus_1940.png",
+      "partition_count": 0,
+      "partition_mode": "single",
+      "plate_id": "belarus_1940",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/belarus_1940_report.json",
+      "rms_px": 0.688,
+      "verified_at": "2026-12-03T01:44:07.171Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\belarus_1940_report.json.water_params.json",
+      "worst_tile_median_px": 1.414,
+      "worst_tile_recall_3px": 0.8889
+    },
+    {
+      "coast_chamfer_median_px": 0,
+      "edge_f1_3px": 0.8721,
+      "land_water_iou": 1,
+      "max_jacobian_anisotropy": 1.1482,
+      "overlay_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/calib_belarus_1945_1953.png",
+      "partition_count": 0,
+      "partition_mode": "single",
+      "plate_id": "belarus_1945_1953",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/belarus_1945_1953_report.json",
+      "rms_px": 0.688,
+      "verified_at": "2026-12-03T01:44:07.440Z",
+      "water_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\belarus_1945_1953_report.json.water_params.json",
+      "worst_tile_median_px": 1,
+      "worst_tile_recall_3px": 0.9065
+    }
+  ],
+  "approved_at": "2026-12-03T09:22:04.930Z",
+  "auditor_conv_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+  "auditor_role": "viscount_subadmin_auditor",
+  "inspected_blind_overlays": [
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/ukraine_1929_1930_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/ukraine_1929_1930_zoom_crops.png",
+      "notes": "Tier-2 svg_vector PASS: 40 UkrSSR okruhs and Moldavian ASSR align cleanly along Dnieper, Black Sea spits, and Dniester seam with zero holes or decimation.",
+      "plate_id": "ukraine_1929_1930"
+    },
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/volga_bulgaria_1000_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/volga_bulgaria_1000_zoom_crops.png",
+      "notes": "Tier-3 raster_traced PASS: Volga Bulgaria 1000 AD polygon tracks Kama-Vyatka-Nokrat-Samara Bend border crisply with zero city-dot holes, zero simplification, and zero southern Penza-Saratov bloat.",
+      "plate_id": "volga_bulgaria_1000"
+    },
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/kievan_rus_1015_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/kievan_rus_1015_zoom_crops.png",
+      "notes": "Tier-3 raster_traced Iter 2 PASS: Chersonesos Theme cleanly restricted to southern Byzantine Crimea, Novgorod Peipus-Pskov edge healed, Kiev-Volhynia-Cherven and Pereyaslavl arrow notches resolved, hr_scale 5, zero decimation.",
+      "plate_id": "kievan_rus_1015"
+    },
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1940_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1940_zoom_crops.png",
+      "notes": "Tier-2 svg_vector PASS: 10 BSSR 1940 oblasts including Belostok trace SVG raion borders pixel-accurately with zero city-ring holes, zero decimation, hr_scale 11, and 0.69 px TPS RMS.",
+      "plate_id": "belarus_1940"
+    },
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1945_1953_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1945_1953_zoom_crops.png",
+      "notes": "Tier-2 svg_vector PASS: 12 post-war BSSR oblasts with Belostok excluded trace SVG borders cleanly with zero city-ring holes, zero decimation, hr_scale 11, and 0.69 px TPS RMS.",
+      "plate_id": "belarus_1945_1953"
+    },
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/europe_ussr_1930_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/europe_ussr_1930_zoom_crops.png",
+      "notes": "Tier-3 raster_traced PASS: 23 European RSFSR, Crimean, North Caucasus and Ural 1930 units align cleanly across Volga-Kama-Caucasus borders with zero star holes, zero decimation, hr_scale 3, and 1.93 px RMS.",
+      "plate_id": "europe_ussr_1930"
+    },
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/russia_1708_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/russia_1708_zoom_crops.png",
+      "notes": "Tier-2 svg_vector PASS: 8 Petrine 1708 Governorates trace SVG borders pixel-accurately across Neva-Azov-Caspian shores with zero holes, zero decimation, hr_scale 4, and 2.28 px RMS.",
+      "plate_id": "russia_1708"
+    },
+    {
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1926_blind_blend.png",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1926_zoom_crops.png",
+      "notes": "Tier-2 svg_vector Iter 2 PASS: Re-warped tightened bbox at hr_scale 16 traces all 12 BSSR 1926 okruhs cleanly with 0.43 px RMS, zero holes, and zero decimation.",
+      "plate_id": "belarus_1926"
+    }
+  ],
+  "inspected_overlay_pngs": [
+    {
+      "file": "kievan_rus_1015_blind_blend.png",
+      "notes": "Tier-3 raster_traced Iter 2 PASS: Chersonesos Theme restricted to southern Crimea, Peipus-Pskov seam healed, hr_scale 5, zero arrow or hatch holes."
+    },
+    {
+      "file": "volga_bulgaria_1000_blind_blend.png",
+      "notes": "Tier-3 raster_traced PASS: Volga Bulgaria 1000 AD follows Kama-Vyatka-Samara Bend shoreline cleanly with zero city-dot holes and zero southern bloat."
+    },
+    {
+      "file": "russia_1708_blind_blend.png",
+      "notes": "Tier-2 svg_vector PASS: 8 Petrine 1708 governorates align across Neva-Azov-Caspian shores at hr_scale 4 with zero text holes or decimation."
+    },
+    {
+      "file": "belarus_1926_blind_blend.png",
+      "notes": "Tier-2 svg_vector Iter 2 PASS: Tightened-bbox belarus_1926 at hr_scale 16 traces all 12 BSSR okruhs at 0.43 px RMS with zero city-ring holes."
+    },
+    {
+      "file": "ukraine_1929_1930_blind_blend.png",
+      "notes": "Tier-2 svg_vector PASS: 40 UkrSSR okruhs and Moldavian ASSR align along Dnieper, Dniester, and Black Sea spits at hr_scale 9 with zero decimation."
+    },
+    {
+      "file": "europe_ussr_1930_blind_blend.png",
+      "notes": "Tier-3 raster_traced PASS: 23 RSFSR, Crimean, and Ural 1930 regions align across Volga-Kama-Caucasus borders at hr_scale 3 with zero star holes."
+    },
+    {
+      "file": "belarus_1940_blind_blend.png",
+      "notes": "Tier-2 svg_vector PASS: 10 BSSR 1940 oblasts including Belostok trace SVG raion borders cleanly at hr_scale 11 and 0.69 px RMS with zero holes."
+    },
+    {
+      "file": "belarus_1945_1953_blind_blend.png",
+      "notes": "Tier-2 svg_vector PASS: 12 post-war BSSR oblasts excluding Belostok align crisply at hr_scale 11 and 0.69 px RMS with zero decimation."
+    }
+  ],
+  "inspected_visual_pngs": [
+    {
+      "file": "qa_contact_pre1700.png",
+      "notes": "Pre-1700 frames 600 to 1700 show non-bloated Volga Bulgaria, restricted Cherson Crimea, traced Kievan Rus 1015, closed Urals and Lower Volga holes, and zero box clips."
+    },
+    {
+      "file": "qa_1710_europe.png",
+      "notes": "Russia 1708 traced 8 Petrine governorates plus borderlands render 18 units at 17451274 total pop with zero null European or Siberian gaps in Log10 Density."
+    },
+    {
+      "file": "qa_1820_europe.png",
+      "notes": "1820 and 1830 subdivide Finland into all 8 Imperial lan alongside Congress Poland, Baltics, and Belarus with zero Kharkov pinhole or border slivers."
+    },
+    {
+      "file": "qa_1870_europe.png",
+      "notes": "1840 through 1880 show continuous Log10 Density across all 8 Finnish lan, 10 Congress Poland guberniyas, Baltics, Ukraine, and post-1865 Orenburg and Ufa."
+    },
+    {
+      "file": "qa_1900_europe.png",
+      "notes": "1890 and 1900 populate all 82 units including all 8 Finnish lan with zero white holes in Finland and clean MAGNETIC Galicia and Bukovina seam alignment."
+    },
+    {
+      "file": "qa_1930_europe.png",
+      "notes": "1930 early Soviet de facto borders subdivide 40 UkrSSR okruhs, Moldavian ASSR, 12 BSSR okruhs, and 23 RSFSR units with zero Polish or Bessarabian pockets."
+    },
+    {
+      "file": "qa_1940_europe.png",
+      "notes": "1940 composite subdivides 10 BSSR oblasts including Belostok, Soviet Ukraine, Kabardino-Balkaria, and Karelo-Finnish SSR with zero Sakhalin or Kuril spillover."
+    },
+    {
+      "file": "qa_contact_modern.png",
+      "notes": "1950 to 2026 post-war BSSR, USSR censuses, post-Soviet oblasts, and 2022 to 2026 Ukraine frontline frames show monotonic density and zero blank panels."
+    }
+  ],
+  "plate_audits": [
+    {
+      "audited_at": "2026-12-02T23:18:46.569Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/ukraine_1929_1930_blind_blend.png",
+      "iterations": 1,
+      "notes": "Tier-2 svg_vector PASS: 40 UkrSSR okruhs and Moldavian ASSR align cleanly along Dnieper, Black Sea spits, and Dniester seam with zero holes or decimation.",
+      "plate_id": "ukraine_1929_1930",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/ukraine_1929_1930_zoom_crops.png"
+    },
+    {
+      "audited_at": "2026-12-02T23:28:26.611Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/volga_bulgaria_1000_blind_blend.png",
+      "iterations": 1,
+      "notes": "Tier-3 raster_traced PASS: Volga Bulgaria 1000 AD polygon tracks Kama-Vyatka-Nokrat-Samara Bend border crisply with zero city-dot holes, zero simplification, and zero southern Penza-Saratov bloat.",
+      "plate_id": "volga_bulgaria_1000",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/volga_bulgaria_1000_zoom_crops.png"
+    },
+    {
+      "audited_at": "2026-12-02T23:35:43.756Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/kievan_rus_1015_blind_blend.png",
+      "iterations": 2,
+      "notes": "Tier-3 raster_traced Iter 2 PASS: Chersonesos Theme cleanly restricted to southern Byzantine Crimea, Novgorod Peipus-Pskov edge healed, Kiev-Volhynia-Cherven and Pereyaslavl arrow notches resolved, hr_scale 5, zero decimation.",
+      "plate_id": "kievan_rus_1015",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/kievan_rus_1015_zoom_crops.png"
+    },
+    {
+      "audited_at": "2026-12-02T23:40:02.138Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1940_blind_blend.png",
+      "iterations": 1,
+      "notes": "Tier-2 svg_vector PASS: 10 BSSR 1940 oblasts including Belostok trace SVG raion borders pixel-accurately with zero city-ring holes, zero decimation, hr_scale 11, and 0.69 px TPS RMS.",
+      "plate_id": "belarus_1940",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1940_zoom_crops.png"
+    },
+    {
+      "audited_at": "2026-12-02T23:40:25.210Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1945_1953_blind_blend.png",
+      "iterations": 1,
+      "notes": "Tier-2 svg_vector PASS: 12 post-war BSSR oblasts with Belostok excluded trace SVG borders cleanly with zero city-ring holes, zero decimation, hr_scale 11, and 0.69 px TPS RMS.",
+      "plate_id": "belarus_1945_1953",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1945_1953_zoom_crops.png"
+    },
+    {
+      "audited_at": "2026-12-03T00:14:12.086Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/europe_ussr_1930_blind_blend.png",
+      "iterations": 1,
+      "notes": "Tier-3 raster_traced PASS: 23 European RSFSR, Crimean, North Caucasus and Ural 1930 units align cleanly across Volga-Kama-Caucasus borders with zero star holes, zero decimation, hr_scale 3, and 1.93 px RMS.",
+      "plate_id": "europe_ussr_1930",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/europe_ussr_1930_zoom_crops.png"
+    },
+    {
+      "audited_at": "2026-12-03T00:14:26.858Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/russia_1708_blind_blend.png",
+      "iterations": 1,
+      "notes": "Tier-2 svg_vector PASS: 8 Petrine 1708 Governorates trace SVG borders pixel-accurately across Neva-Azov-Caspian shores with zero holes, zero decimation, hr_scale 4, and 2.28 px RMS.",
+      "plate_id": "russia_1708",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/russia_1708_zoom_crops.png"
+    },
+    {
+      "audited_at": "2026-12-03T01:44:22.472Z",
+      "auditor_id": "131fd4de-9fb3-49be-b6ef-8f4b643152dc",
+      "blind_overlay": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1926_blind_blend.png",
+      "iterations": 2,
+      "notes": "Tier-2 svg_vector Iter 2 PASS: Re-warped tightened bbox at hr_scale 16 traces all 12 BSSR 1926 okruhs cleanly with 0.43 px RMS, zero holes, and zero decimation.",
+      "plate_id": "belarus_1926",
+      "status": "PASS",
+      "zoom_crops": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/qa_visuals/belarus_1926_zoom_crops.png"
+    }
+  ],
+  "plate_manifest": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/plate_manifest.json5",
+  "region": "POLARIS",
+  "round": 2,
+  "schema_version": "8.0_harbinger_vlm",
+  "status": "APPROVED",
+  "traced_overlays": [
+    {
+      "acquisition_tier": "raster_traced",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\kievan_rus_1015_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 5,
+      "native_hr_resolution": [
+        2210,
+        1780
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 6.206,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\kievan_rus_1015_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/kievan_rus_1015_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\georef_plates\\harbinger\\kievan_rus_1015\\harbinger_params.json",
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:05.777Z",
+      "year": 1015,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\kievan_rus_1015_zoom_crops.png"
+    },
+    {
+      "acquisition_tier": "raster_traced",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\volga_bulgaria_1000_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 8,
+      "native_hr_resolution": [
+        2288,
+        1664
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 14.761,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\volga_bulgaria_1000_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/volga_bulgaria_1000_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": null,
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:06.030Z",
+      "year": 1000,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\volga_bulgaria_1000_zoom_crops.png"
+    },
+    {
+      "acquisition_tier": "svg_vector",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\russia_1708_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 4,
+      "native_hr_resolution": [
+        2052,
+        1236
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 7.619,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\russia_1708_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/russia_1708_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": null,
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:06.305Z",
+      "year": 1708,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\russia_1708_zoom_crops.png"
+    },
+    {
+      "acquisition_tier": "svg_vector",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\ukraine_1929_1930_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 9,
+      "native_hr_resolution": [
+        2232,
+        1422
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 23.752,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\ukraine_1929_1930_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/ukraine_1929_1930_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": null,
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:06.578Z",
+      "year": 1929,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\ukraine_1929_1930_zoom_crops.png"
+    },
+    {
+      "acquisition_tier": "svg_vector",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1926_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 16,
+      "native_hr_resolution": [
+        1376,
+        1056
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 73.378,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1926_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/belarus_1926_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": null,
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:06.812Z",
+      "year": 1926,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1926_zoom_crops.png"
+    },
+    {
+      "acquisition_tier": "raster_traced",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\europe_ussr_1930_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 3,
+      "native_hr_resolution": [
+        2394,
+        1503
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 6.829,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\europe_ussr_1930_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/europe_ussr_1930_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": null,
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:07.051Z",
+      "year": 1930,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\europe_ussr_1930_zoom_crops.png"
+    },
+    {
+      "acquisition_tier": "svg_vector",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1940_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 11,
+      "native_hr_resolution": [
+        2398,
+        1529
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 28.989,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1940_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/belarus_1940_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": null,
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:07.299Z",
+      "year": 1940,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1940_zoom_crops.png"
+    },
+    {
+      "acquisition_tier": "svg_vector",
+      "blind_overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1945_1953_blind_blend.png",
+      "domain_iou": 1,
+      "engine": "harbinger_segmentation_cv",
+      "hr_scale": 11,
+      "native_hr_resolution": [
+        2398,
+        1529
+      ],
+      "native_resolution_normalised": true,
+      "native_src_px_per_grid_px": 28.989,
+      "overlay_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1945_1953_blind_blend.png",
+      "report_path": "histmap/1.data_raw/population_regional/POLARIS/_shared/subadmin/georef/belarus_1945_1953_trace_report.json",
+      "simplify_tol_deg": 0,
+      "survey_max_wobble_px": 0,
+      "survey_straight_only": false,
+      "trace_edge_f1_3px": null,
+      "trace_edge_median_px": 0,
+      "trace_edge_p80_px": 0,
+      "trace_params_path": null,
+      "trace_precision_3px": 0,
+      "trace_recall_3px": 0,
+      "verified_at": "2026-12-03T01:44:07.582Z",
+      "year": 1945,
+      "zoom_crops_png": "F:\\Active Projects\\Project 1509 - SVEA\\histmap\\1.data_raw\\population_regional\\POLARIS\\_shared\\subadmin_hgis\\qa_visuals\\belarus_1945_1953_zoom_crops.png"
+    }
+  ],
+  "verified_by_separate_auditor": true,
+  "worker_conv_id": "b88d6d08-f240-4d3a-a7a9-e9c2ad27d6ae",
+  "worker_role": "viscount_subadmin_worker"
+}
