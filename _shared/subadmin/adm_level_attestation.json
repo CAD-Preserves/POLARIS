@@ -1,7 +1,7 @@
 {
   "schema_version": "4.0_adm123_attestation",
   "region": "POLARIS",
-  "updated_at_utc": "2026-12-07T02:55:59Z",
+  "updated_at_utc": "2026-12-12T14:44:53.815Z",
   "entries": [
     {
       "year_start": -10000,
@@ -72,16 +72,16 @@
       "year_end": 2019,
       "adm1": "attested",
       "adm2": "attested",
-      "adm3": "attested_partial",
-      "reason": "Post-Soviet Russian federal subjects, Ukrainian oblasts, and Belarusian oblasts at ADM1; all raions/municipal districts at ADM2 (incl. 495 pre-2020 Ukraine raions); Russia poseleniya & Belarus selsoviets at ADM3 (northern Russian mezhselennye territorii & single-tier urban okrugs lack ADM3)."
+      "adm3": "boundaries_only_unenumerated",
+      "reason": "Post-Soviet Russian federal subjects, Ukrainian oblasts, and Belarusian oblasts at ADM1; all raions/municipal districts at ADM2 (incl. 495 pre-2020 Ukraine raions); Russia poseleniya & Belarus selsoviets at ADM3 (northern Russian mezhselennye territorii & single-tier urban okrugs lack ADM3). ADM3 boundary polygons are cartographically attested, but lack primary census/NSO enumeration series and are explicitly unenumerated (zero Kontur dasymetric fills)."
     },
     {
       "year_start": 2020,
       "year_end": 2026,
       "adm1": "attested",
       "adm2": "attested",
-      "adm3": "attested",
-      "reason": "Full ADM1/ADM2/ADM3 hierarchy across Russia, Ukraine (138 amalgamated raions & 1,474 hromadas), and Belarus (118 districts & 1,339 selsoviets/city districts); unincorporated Siberian inter-settlement territories lack an ADM3 tier by law."
+      "adm3": "boundaries_only_unenumerated",
+      "reason": "Full ADM1/ADM2/ADM3 hierarchy across Russia, Ukraine (138 amalgamated raions & 1,474 hromadas), and Belarus (118 districts & 1,339 selsoviets/city districts); unincorporated Siberian inter-settlement territories lack an ADM3 tier by law. ADM3 boundary polygons are cartographically attested, but lack primary census/NSO enumeration series and are explicitly unenumerated (zero Kontur dasymetric fills)."
     }
   ]
 }
